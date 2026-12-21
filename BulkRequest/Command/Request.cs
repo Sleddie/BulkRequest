@@ -1,7 +1,7 @@
-﻿using BulkRequest.Config;
-using BulkRequest.Connection;
+﻿using BulkRequest.Connect;
+using EcoSQL.Request;
 
-namespace BulkRequest.Request
+namespace BulkRequest.Command
 {
     public static partial class Request
     {
@@ -107,7 +107,7 @@ namespace BulkRequest.Request
                     return false;
                 }
 
-                foreach (DataBanksConnectionInfo connectionInfo in connectionStrings)
+                foreach (SchemasConnectionInfo connectionInfo in connectionStrings)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     _ = BulkQueryAsync(

@@ -1,4 +1,6 @@
-﻿using BulkRequest.Config;
+﻿using BulkRequest.Command;
+using EcoSQL.Connect.Config;
+using EcoSQL.Request;
 
 namespace BulkRequest.Connect
 {
@@ -138,7 +140,7 @@ namespace BulkRequest.Connect
                     continue;
                 }
 
-                connectionStrings.Add(new ScehmasConnectionInfo(
+                connectionStrings.Add(new SchemasConnectionInfo(
                     targetDb,
                     schemasNames.Length > 0
                     ? QueryBuilder.Schemas(targetDb, schemasNames)

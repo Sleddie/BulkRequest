@@ -67,7 +67,7 @@ namespace BulkRequest.Connect
             {
                 if (!serversGroup.Servers.TryGetValue(
                     server.ToString(),
-                    out ServerInfo? serverDatabases)
+                    out ServerDatabasesInfo? serverDatabases)
                     || serverDatabases is null)
                 {
                     continue;
@@ -191,11 +191,11 @@ namespace BulkRequest.Connect
         /// <summary>Для режима <see cref="ConnectionMode.Server"/>.</summary>
         internal static bool GetDatabasesInfo(
             string groupName,
-            ServerInfo[] serversInfo,
+            ServerInfo[] servers,
             out ICollection<DatabaseInfo> databasesInfo,
             out string errorMessage)
         {
-            if (serversInfo.Length == 0)
+            if (servers.Length == 0)
             {
                 databasesInfo = [];
                 errorMessage = "Пустой перечень серверов!";
@@ -215,14 +215,14 @@ namespace BulkRequest.Connect
             List<DatabaseInfo> databases = [];
             errorMessage = "";
 
-            foreach (ServerInfo serverInfo in serversInfo)
+            foreach (ServerInfo server in servers)
             {
                 if (!groupConfig.Servers.TryGetValue(
-                    serverInfo.ToString(),
-                    out ServerInfo? targetServer)
+                    server.ToString(),
+                    out ServerDatabasesInfo? targetServer)
                     || targetServer == null)
                 {
-                    errorMessage += $"Сервер [{serverInfo}] не найден!{Environment.NewLine}";
+                    errorMessage += $"Сервер [{server}] не найден!{Environment.NewLine}";
                     continue;
                 }
 

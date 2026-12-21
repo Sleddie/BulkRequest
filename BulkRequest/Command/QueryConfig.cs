@@ -19,7 +19,7 @@ namespace BulkRequest.Command
             s_schemasConfig.Value;
 
         /// <summary>Коллекция имён баз данных.</summary>
-        public static ICollection<string> Databases { get => Configuration.Keys; }
+        public static ICollection<string> Databases { get => SchemasConfig.Keys; }
 
         public static string DatabaseMark => DefaultDatabaseMark;
 

@@ -4,7 +4,7 @@ using EcoSQL.Connect.Config;
 using EcoSQL.Request;
 using System.Text;
 
-namespace BulkRequest.Request
+namespace BulkRequest.Command
 {
     public static partial class QueryBuilder
     {
