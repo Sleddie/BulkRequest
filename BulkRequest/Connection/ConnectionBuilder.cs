@@ -1,30 +1,29 @@
 ﻿using BulkRequest.Config;
 using DefaultSolutions;
 
-namespace BulkRequest.Connection
+namespace BulkRequest.Connect
 {
     internal static class ConnectionBuilder
     {
-        private const string ConnectionStringFormat =
-            "Server={2};Database={3}:{4};User Id={0};Password={1};";
+        /// <summary>Формат строки подключения.
+        /// У подготовленной строки поля <see cref="Username"/> и <see cref="Password"/> остаются незаполненными.</summary>
+        public const string ConnectionStringFormat =
+            "Host={2}:{3};Database={4};Username={0};Password={1}";
 
-        private static string Username
+        private static string? Username { get; set; }
+        private static string? Password { get; set; }
+        private static string[]? LoginParams
         {
             get
             {
-                ArgumentNullException.ThrowIfNull(field, nameof(Username));
-                return field;
+                if (string.IsNullOrWhiteSpace(Username)
+                    || string.IsNullOrWhiteSpace(Password))
+                {
+                    return null;
+                }
+
+                return [Username, Password];
             }
-            set;
-        }
-        private static string Password
-        {
-            get
-            {
-                ArgumentNullException.ThrowIfNull(field, nameof(Password));
-                return field;
-            }
-            set;
         }
 
         public static void SetUsernamePassword(
@@ -35,88 +34,169 @@ namespace BulkRequest.Connection
             Password = password;
         }
 
-        public static ICollection<ConnectionInfo>? GetConnectionStrings(
+        #region GetConnectionString
+
+        #region Universal
+
+        public static ICollection<SchemasConnectionInfo>? GetConnectionStringsInfo(
             ConnectionParams connectionParams,
             IMessageUnit? messageUnit = null)
         {
-            if (connectionParams is null
-                || connectionParams.Mode is ConnectionMode.None)
+            if (!connectionParams.IsValid(messageUnit))
             {
-                messageUnit?.Message = "Not set connection parameters!";
                 return null;
             }
 
-            switch (connectionParams.Mode)
+            try
             {
-                case ConnectionMode.Single:
-                    return GetConnectionStringsForSingle(
-                        connectionParams,
-                        messageUnit);
-                case ConnectionMode.SingleMany:
-                    return GetConnectionStringsForSingleMany(
-                        connectionParams,
-                        messageUnit);
-                case ConnectionMode.Server:
-                    return GetConnectionStringsForServer(
-                        connectionParams,
-                        messageUnit);
-                case ConnectionMode.ServerMany:
-                    return GetConnectionStringsForServerMany(
-                        connectionParams,
-                        messageUnit);
-                case ConnectionMode.Bulk:
-                    return GetConnectionStringsForBulk(
-                        connectionParams,
-                        messageUnit);
-                default:
-                    messageUnit?.Message = $"Undefined connection mode ({connectionParams.Mode})!";
+                bool connectionStringBuilt;
+                ICollection<SchemasConnectionInfo>? connectionStrings;
+                string errorMessage;
+
+                switch (connectionParams.Mode)
+                {
+                    case ConnectionMode.Schema:
+                    case ConnectionMode.Database:
+                        connectionStringBuilt = GetConnectionStrings(
+                            connectionParams.Group,
+                            connectionParams.Databases,
+                            connectionParams.Schemas,
+                            out connectionStrings,
+                            out errorMessage);
+                        break;
+                    case ConnectionMode.Server:
+                        connectionStringBuilt = GetAllDatabasesConnectionStrings(
+                            connectionParams.Group,
+                            connectionParams.Servers,
+                            out connectionStrings,
+                            out errorMessage);
+                        break;
+                    case ConnectionMode.Group:
+                        connectionStringBuilt = GetAllServersConnectionStrings(
+                            connectionParams.Group,
+                            out connectionStrings,
+                            out errorMessage);
+                        break;
+                    default:
+                        connectionStringBuilt = false;
+                        connectionStrings = null;
+                        errorMessage = $"Некорректный режим создания подключения!{Environment.NewLine}";
+                        break;
+                }
+
+                if (!connectionStringBuilt)
+                {
+                    messageUnit?.Message = errorMessage;
                     return null;
+                }
+
+                messageUnit?.Message =
+                    $"Сгенерирован перечень подключений: {connectionStrings?.Count ?? 0}.{Environment.NewLine}";
+                return connectionStrings;
             }
-        }
-
-        internal static ConnectionInfo? GetConnectionStringInfo(
-            DatabaseInfo? database,
-            IMessageUnit? messageUnit = null)
-        {
-            string connectionString = FillConnectionString(
-                database,
-                out string errorMessage);
-
-            if (!string.IsNullOrWhiteSpace(errorMessage))
+            catch (Exception ex)
             {
-                messageUnit?.Message = errorMessage;
-            }
-
-            if (string.IsNullOrWhiteSpace(connectionString))
-            {
+                messageUnit?.Message =
+                    "При генерации строк подключения произошла ошибка: " +
+                    $"{Environment.NewLine}{ex.Message}.{Environment.NewLine}";
                 return null;
             }
-
-            return new ConnectionInfo(database!, connectionString);
         }
 
-        internal static ICollection<ConnectionInfo> GetConnectionStringsInfo(
-            IEnumerable<DatabaseInfo> databases,
-            IMessageUnit? messageUnit = null)
+        #endregion
+
+        #region Specific
+
+        /// <summary>Для режимов <see cref="ConnectionMode.Schema"/>
+        /// или <see cref="ConnectionMode.Single"/>.</summary>
+        internal static bool GetConnectionStrings(
+            string groupName,
+            string[] databasesNames,
+            string[] schemasNames,
+            out ICollection<SchemasConnectionInfo> connectionStrings,
+            out string errorMessage)
         {
-            List<ConnectionInfo> connectionStringsInfo = [];
-
-            foreach (DatabaseInfo dbInfo in databases)
+            if (!ConnectionConfiguration.GetDatabasesInfo(
+                groupName,
+                databasesNames,
+                out ICollection<DatabaseInfo> targetDbCollection,
+                out errorMessage))
             {
-                ConnectionInfo? connectionStringInfo = GetConnectionStringInfo(
-                    dbInfo,
-                    messageUnit);
+                connectionStrings = [];
+                return false;
+            }
 
-                if (connectionStringInfo is null)
+            connectionStrings = [];
+
+            foreach (DatabaseInfo targetDb in targetDbCollection)
+            {
+                string connectionString = FillConnectionString(
+                    targetDb,
+                    out errorMessage);
+
+                if (string.IsNullOrWhiteSpace(connectionString))
                 {
                     continue;
                 }
 
-                connectionStringsInfo.Add(connectionStringInfo);
+                connectionStrings.Add(new ScehmasConnectionInfo(
+                    targetDb,
+                    schemasNames.Length > 0
+                    ? QueryBuilder.Schemas(targetDb, schemasNames)
+                    : null)
+                { ConnectionString = connectionString });
             }
 
-            return connectionStringsInfo;
+            return connectionStrings.Count > 0;
         }
+
+        /// <summary>Для режимов <see cref="ConnectionMode.Server"/>.</summary>
+        internal static bool GetAllDatabasesConnectionStrings(
+            string groupName,
+            ServerInfo[] serversInfo,
+            out ICollection<SchemasConnectionInfo> connectionStrings,
+            out string errorMessage)
+        {
+            if (!ConnectionConfiguration.GetDatabasesInfo(
+                groupName,
+                serversInfo,
+                out ICollection<DatabaseInfo> databasesInfo,
+                out errorMessage))
+            {
+                connectionStrings = [];
+                return false;
+            }
+
+            connectionStrings = FillConnectionsInfo(
+                databasesInfo,
+                out errorMessage);
+            return connectionStrings.Count > 0;
+        }
+
+        /// <summary>Для режима <see cref="ConnectionMode.Group"/>.</summary>
+        internal static bool GetAllServersConnectionStrings(
+            string groupName,
+            out ICollection<SchemasConnectionInfo> connectionStrings,
+            out string errorMessage)
+        {
+            if (!ConnectionConfiguration.GetDatabasesInfo(
+                groupName,
+                out ICollection<DatabaseInfo> databasesInfo,
+                out errorMessage))
+            {
+                connectionStrings = [];
+                return false;
+            }
+
+            connectionStrings = FillConnectionsInfo(
+                databasesInfo,
+                out errorMessage);
+            return connectionStrings.Count > 0;
+        }
+
+        #endregion
+
+        #endregion
 
         #region private
 
@@ -124,7 +204,7 @@ namespace BulkRequest.Connection
 
         private static string FillConnectionString(
             string host,
-            string port,
+            int port,
             string database,
             string username,
             string password)
@@ -139,201 +219,84 @@ namespace BulkRequest.Connection
         }
 
         private static string FillConnectionString(
-            DatabaseInfo? database,
-            string username,
-            string password,
+            string host,
+            int port,
+            string database)
+        {
+            if (LoginParams == null)
+            {
+                return "";
+            }
+
+            return FillConnectionString(
+                host,
+                port,
+                database,
+                LoginParams[0],
+                LoginParams[1]);
+        }
+
+        private static string FillConnectionString(
+            DatabaseInfo? databaseInfo,
             out string errorMessage)
         {
-            if (database is null
-                || string.IsNullOrWhiteSpace(database.Name)
-                || database.Server is null
-                || string.IsNullOrWhiteSpace(database.Server.Host)
-                || string.IsNullOrWhiteSpace(database.Server.Port))
+            if (LoginParams is null)
             {
-                errorMessage = $"Отсутствуют или неполные сведения о базе данных ({nameof(database)})";
+                errorMessage = "Не заданы логин и пароль для подключения!";
+                return "";
+            }
+
+            if (databaseInfo == null
+                || string.IsNullOrWhiteSpace(databaseInfo.Name)
+                || databaseInfo.Server == null
+                || string.IsNullOrWhiteSpace(databaseInfo.Server.Host)
+                || databaseInfo.Server.Port is null or <= 0)
+            {
+                errorMessage = "Нет сведений о базе данных или не указан сервер!";
                 return "";
             }
 
             errorMessage = "";
             return FillConnectionString(
-                database.Server.Host,
-                database.Server.Port,
-                database.Name,
-                username,
-                password);
+                databaseInfo.Server.Host,
+                databaseInfo.Server.Port.Value,
+                databaseInfo.Name);
         }
 
-        private static string FillConnectionString(
-            DatabaseInfo? database,
+        private static List<SchemasConnectionInfo> FillConnectionsInfo(
+            IEnumerable<DatabaseInfo>? databases,
             out string errorMessage)
         {
-            return FillConnectionString(
-                database,
-                Username,
-                Password,
-                out errorMessage);
-        }
-
-        #endregion
-
-        private static ServersGroupInfo? GetServersGroup(
-            string groupName,
-            IMessageUnit? messageUnit)
-        {
-            ServersGroupInfo? serversGroupInfo = ServersConfiguration
-                .Configuration.TryGet(groupName);
-
-            if (serversGroupInfo is null)
+            if (databases == null)
             {
-                messageUnit?.Message = $"Servers group is not found.";
+                errorMessage = "Пустой перечень баз данных!";
+                return [];
             }
 
-            return serversGroupInfo;
-        }
-
-        #region GetConnectionStrings by Mode
-
-        private static ICollection<ConnectionInfo>? GetConnectionStringsForSingle(
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit)
-        {
-            if (!connectionParams.IsValid(
-                ConnectionMode.Single,
-                messageUnit))
+            if (LoginParams is null)
             {
-                return null;
+                errorMessage = "Не заданы логин и пароль для подключения!";
+                return [];
             }
 
-            ServersGroupInfo? serversGroupInfo = GetServersGroup(
-                connectionParams.Group,
-                messageUnit);
+            List<SchemasConnectionInfo> connectionStrings = [];
 
-            if (serversGroupInfo is null)
+            foreach (DatabaseInfo db in databases)
             {
-                return null;
+                string connectionString = FillConnectionString(
+                    db,
+                    out _);
+
+                if (!string.IsNullOrWhiteSpace(connectionString))
+                {
+                    connectionStrings.Add(new SchemasConnectionInfo(
+                        db)
+                    { ConnectionString = connectionString });
+                }
             }
 
-            DatabaseInfo? dbInfo = serversGroupInfo
-                .Databases.TryGet(connectionParams.Database);
-            ConnectionInfo? connectionStringInfo = GetConnectionStringInfo(
-                dbInfo,
-                messageUnit);
-            return connectionStringInfo is null
-                ? null
-                : [connectionStringInfo];
-        }
-
-        private static ICollection<ConnectionInfo>? GetConnectionStringsForSingleMany(
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit)
-        {
-            if (!connectionParams.IsValid(
-                ConnectionMode.SingleMany,
-                messageUnit))
-            {
-                return null;
-            }
-
-            ServersGroupInfo? serversGroupInfo = GetServersGroup(
-                connectionParams.Group,
-                messageUnit);
-
-            if (serversGroupInfo is null)
-            {
-                return null;
-            }
-
-            IEnumerable<DatabaseInfo> targetDatabases = connectionParams.Databases
-                .Select(db => serversGroupInfo.Databases[db]);
-            return GetConnectionStringsInfo(
-                targetDatabases,
-                messageUnit);
-        }
-
-        private static ICollection<ConnectionInfo>? GetConnectionStringsForServer(
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit)
-        {
-            if (!connectionParams.IsValid(
-                ConnectionMode.Server,
-                messageUnit))
-            {
-                return null;
-            }
-
-            ServersGroupInfo? serversGroupInfo = GetServersGroup(
-                connectionParams.Group,
-                messageUnit);
-
-            if (serversGroupInfo is null)
-            {
-                return null;
-            }
-
-            ServerDatabasesInfo? serverInfo = serversGroupInfo
-                .Servers.TryGet(connectionParams.Server.ToString());
-
-            if (serverInfo is null)
-            {
-                return null;
-            }
-
-            return GetConnectionStringsInfo(
-                serverInfo.Databases.Values,
-                messageUnit);
-        }
-
-        private static ICollection<ConnectionInfo>? GetConnectionStringsForServerMany(
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit)
-        {
-            if (!connectionParams.IsValid(
-                ConnectionMode.Server,
-                messageUnit))
-            {
-                return null;
-            }
-
-            ServersGroupInfo? serversGroupInfo = GetServersGroup(
-                connectionParams.Group,
-                messageUnit);
-
-            if (serversGroupInfo is null)
-            {
-                return null;
-            }
-
-            IEnumerable<DatabaseInfo> targetDatabases = connectionParams.Servers
-                .Select(s => serversGroupInfo.Servers[s.ToString()])
-                .SelectMany(s => s.Databases.Values);
-            return GetConnectionStringsInfo(
-                targetDatabases,
-                messageUnit);
-        }
-
-        private static ICollection<ConnectionInfo>? GetConnectionStringsForBulk(
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit)
-        {
-            if (!connectionParams.IsValid(
-                ConnectionMode.Bulk,
-                messageUnit))
-            {
-                return null;
-            }
-
-            ServersGroupInfo? serversGroupInfo = GetServersGroup(
-                connectionParams.Group,
-                messageUnit);
-
-            if (serversGroupInfo is null)
-            {
-                return null;
-            }
-
-            return GetConnectionStringsInfo(
-                serversGroupInfo.Databases.Values,
-                messageUnit);
+            errorMessage = "";
+            return connectionStrings;
         }
 
         #endregion
