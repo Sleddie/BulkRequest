@@ -1,6 +1,18 @@
-﻿using BulkRequest.Config;
+using EcoSQL.Connect;
+using EcoSQL.Connect.Config;
 
-namespace BulkRequest.Connection
+namespace BulkRequest.Connect
 {
-    internal record ConnectionInfo(DatabaseInfo Database, string ConnectionString);
+    public class SchemasConnectionInfo : ConnectionInfo
+    {
+        public SchemasConnectionInfo(
+            DatabaseInfo database,
+            IEnumerable<SchemaInfo>? schemas = null)
+        {
+            Database = database;
+            Schemas = schemas;
+        }
+
+        public IEnumerable<SchemaInfo>? Schemas { get; init; }
+    }
 }
