@@ -1,20 +1,29 @@
-﻿using System.Text.Json.Serialization;
+using EcoSQL.Connect.Config;
+using System.Text.Json.Serialization;
 
-namespace BulkRequest.Config;
-
-internal class DatabaseSchemasInfo : DatabaseInfo, IJsonOnDeserialized
+namespace BulkRequest.Config
 {
-    public required SchemaInfo Kernel { get; init; }
-    public required Dictionary<string, SchemaInfo> Schemas { get; init; }
-
-    public void OnDeserialized()
+    internal class DatabaseSchemasInfo : DatabaseInfo, IJsonOnDeserialized
     {
-        Kernel.Database = this;
+        public string? KernelSchemaName { get; init; }
+        public StructuredSchemaInfo? Kernel { get; init; }
 
-        foreach (SchemaInfo schema in Schemas.Values)
+        public virtual Dictionary<string, StructuredSchemaInfo> StructuredSchemas => Schemas
+            .Select(p => p.Value is StructuredSchemaInfo schema
+                ? schema
+                : new(p.Value) { Name = p.Value.Name })
+            .ToDictionary(b => b.Name);
+
+        public override void OnDeserialized()
         {
-            schema.Kernel = Kernel;
-            schema.Database = this;
+            base.OnDeserialized();
+            Kernel?.SetDatabase(this);
+
+            foreach (SchemaInfo schema in Schemas.Values)
+            {
+                if (schema is StructuredSchemaInfo structuredSchema)
+                    structuredSchema.Kernel = Kernel;
+            }
         }
     }
 }
