@@ -1,50 +1,51 @@
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 
-namespace BulkRequest.Connection;
-
-public enum ConnectionMode {
-  [Display(Name = "")]
-  None = 0,
-  [Display(Name = "Схема")]
-  Schema = 1,
-  [Display(Name = "База данных")]
-  Database = 3,
-  [Display(Name = "Сервер")]
-  Server = 5,
-  [Display(Name = "Группа серверов")]
-  Bulk = 7
-}
-
-public record ConnectionModeItem(
-  string Name,
-  ConnectionMode Mode)
+namespace BulkRequest.Connect
 {
-    public static implicit operator ConnectionModeItem(ConnectionMode mode)
-    {
-        string? modeName = typeof(ConnectionMode)
-            .GetField(mode.ToString())?
-            .GetCustomAttribute<DisplayAttribute>()?
-          .GetName();
-        return new(modeName ?? mode.ToString(),
-            mode);
-    }
-
-    public static implicit operator ConnectionMode(ConnectionModeItem modeItem) =>
-        modeItem.Mode;
-}
-
-public static class ConnectionModeItemCollection
-{
-  public static List<ConnectionModeItem> GetConnectionModes()
+  public enum ConnectionMode {
+    [Display(Name = "")]
+    None = 0,
+    [Display(Name = "Схема")]
+    Schema = 1,
+    [Display(Name = "База данных")]
+    Database = 3,
+    [Display(Name = "Сервер")]
+    Server = 5,
+    [Display(Name = "Группа серверов")]
+    Bulk = 7
+  }
+  
+  public record ConnectionModeItem(
+    string Name,
+    ConnectionMode Mode)
   {
-    List<ConnectionModeItem> connectionModes = [];
-    
-    foreach (var mode in Enum.GetValues<ConnectionMode>())
+      public static implicit operator ConnectionModeItem(ConnectionMode mode)
+      {
+          string? modeName = typeof(ConnectionMode)
+              .GetField(mode.ToString())?
+              .GetCustomAttribute<DisplayAttribute>()?
+            .GetName();
+          return new(modeName ?? mode.ToString(),
+              mode);
+      }
+  
+      public static implicit operator ConnectionMode(ConnectionModeItem modeItem) =>
+          modeItem.Mode;
+  }
+  
+  public static class ConnectionModeItemCollection
+  {
+    public static List<ConnectionModeItem> GetConnectionModes()
     {
-      connectionModes.Add(mode);
+      List<ConnectionModeItem> connectionModes = [];
+      
+      foreach (var mode in Enum.GetValues<ConnectionMode>())
+      {
+        connectionModes.Add(mode);
+      }
+      
+      return connectionModes;
     }
-    
-    return connectionModes;
   }
 }
