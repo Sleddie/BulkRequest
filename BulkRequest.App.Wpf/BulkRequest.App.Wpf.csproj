@@ -3,14 +3,39 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
-    <Authors>BlueYellow</Authors>
+		<Version>5.0.0-preview.1</Version>
+		<ApplicationIcon>Design\cargo-ship2-256.ico</ApplicationIcon>
+    <Authors>Sleddie</Authors>
+		<Copyright>Copyright (c) 2026 Sleddie; Developer: Sleddie; App icon made by Payungkead from Flaticon.com;</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
+		<ProjectReference Include="..\BulkDbConnect\BulkRequest.csproj" />
     <ProjectReference Include="..\BulkRequest.App.Base\BulkRequest.App.Base.csproj" />
   </ItemGroup>
 
+	<ItemGroup>
+		<Using Remove="System.Drawing" />
+	</ItemGroup>
+  
+	<ItemGroup>
+	  <Resource Include="Design\cargo-ship2-128.png">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </Resource>
+	</ItemGroup>
+  
+	<ItemGroup>
+	  <Resource Include="Design\cargo-ship2-32.png" />
+	  <Resource Include="Design\cargo-ship2-256.ico" />
+	</ItemGroup>
+  
+	<ItemGroup>
+	  <None Update="demo.sql">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
 </Project>
