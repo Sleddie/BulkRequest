@@ -9,8 +9,8 @@ namespace BulkRequest.Command
         /// <summary>Имя файла конфигурации схем в базах данных.</summary>
         internal const string ConfigFileName = "schema.config.json";
         private const string DefaultDatabaseMark = "[db]";
-        private const string DefaultSchemaMark = "[p]";
-        private const string DefaultKernelMark = "[fp]";
+        private const string DefaultSchemaMark = "[l]";
+        private const string DefaultKernelMark = "[k]";
         private static readonly string? s_configFilePath = GetConfigPath();
         private readonly static Lazy<Dictionary<string, DatabaseSchemasInfo>> s_schemasConfig =
             new(LoadSchemasConfig);
