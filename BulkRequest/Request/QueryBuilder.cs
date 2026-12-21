@@ -8,63 +8,6 @@ namespace BulkRequest.Request
 {
     public static partial class QueryBuilder
     {
-        public static IEnumerable<string> GetQueries(
-            string rawQuery,
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit = null)
-        {
-            IEnumerable<DatabaseInfo>? affectedDatabases =
-                ConnectionConfiguration.GetDatabasesInfo(
-                    connectionParams,
-                    messageUnit);
-
-            if (affectedDatabases is null)
-            {
-                return [];
-            }
-
-            List<string> queries = [];
-
-            foreach (DatabaseInfo affectedDb in affectedDatabases)
-            {
-                IEnumerable<string> dbQueries = GetQueries(
-                    rawQuery,
-                    affectedDb.Name,
-                    messageUnit);
-
-                if (dbQueries is null)
-                {
-                    continue;
-                }
-
-                queries.AddRange(dbQueries);
-            }
-
-            return queries;
-        }
-
-        public static IEnumerable<string> GetQueries(
-            string rawQuery,
-            string dbName,
-            IMessageUnit? messageUnit = null)
-        {
-            bool queriesPrepared = GetQueriesForAllSchemas(
-                rawQuery,
-                dbName,
-                out IEnumerable<string> preparedQueries,
-                out string errorMessage);
-
-            if (!queriesPrepared)
-            {
-                messageUnit?.Message = errorMessage;
-                return [];
-            }
-
-            messageUnit?.Message =
-                $"БД {dbName}: сгенерирован перечень запросов: {preparedQueries.Count()}.{Environment.NewLine}";
-            return preparedQueries;
-        }
-
         public static IEnumerable<SchemaQueryInfo> GetQueriesInfo(
             string rawQuery,
             string dbName,
@@ -421,63 +364,6 @@ namespace BulkRequest.Request
             preparedQueries = filledQueries;
             return filledQueries.Count > 0;
         }
-
-        public static bool GetQueriesForAllDatabases(
-            string rawQuery,
-            out IEnumerable<string> preparedQueries,
-            out string errorMessage)
-        {
-            if (!CheckArguments(
-                rawQuery,
-                DatabaseMark,
-                SchemaMark,
-                KernelMark,
-                out errorMessage))
-            {
-                preparedQueries = [];
-                return false;
-            }
-
-            List<string> filledQueries = [];
-
-            if (!string.IsNullOrWhiteSpace(SchemaMark) &&
-                rawQuery.Contains(SchemaMark))
-            {
-                foreach (DatabaseSchemasInfo db in SchemasConfig.Values)
-                {
-                    filledQueries.AddRange(FillQueries(
-                        rawQuery,
-                        db,
-                        out _,
-                        dbMark: DatabaseMark,
-                        schemaMark: SchemaMark,
-                        kernelMark: KernelMark));
-                }
-            }
-            else if (!string.IsNullOrWhiteSpace(KernelMark) &&
-                rawQuery.Contains(DatabaseMark))
-            {
-                foreach (DatabaseSchemasInfo db in SchemasConfig.Values)
-                {
-                    filledQueries.Add(FillQuery(
-                        rawQuery,
-                        db.Name,
-                        db.Kernel,
-                        out _,
-                        dbMark: DatabaseMark,
-                        schemaMark: SchemaMark,
-                        kernelMark: DatabaseMark));
-                }
-            }
-            else
-            {
-                filledQueries.Add(rawQuery);
-            }
-
-            preparedQueries = filledQueries;
-            return filledQueries.Count > 0;
-        }
-
         #region private
 
         #region FillQuery
