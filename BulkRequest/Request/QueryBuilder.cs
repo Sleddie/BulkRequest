@@ -557,35 +557,28 @@ namespace BulkRequest.Request
         #endregion
 
         private static bool CheckArguments(
-            RawQuerySettings rawQuery,
-            SchemaInfo? schema = null,
-            IMessageUnit? messageUnit = null)
+            string query,
+            string dbMark,
+            string schemaMark,
+            string kernelMark,
+            out string errorMessage)
         {
-            bool isValid = true;
-
-            if (string.IsNullOrWhiteSpace(rawQuery))
+            if (string.IsNullOrWhiteSpace(query))
             {
-                messageUnit?.Message = "Query text is empty.";
-                isValid = false;
+                errorMessage = "Пустой текст запроса!";
+                return false;
             }
 
-            if (schema is not null)
+            if (string.IsNullOrWhiteSpace(dbMark) &&
+                string.IsNullOrWhiteSpace(schemaMark) &&
+                string.IsNullOrWhiteSpace(kernelMark))
             {
-                if (string.IsNullOrWhiteSpace(schema.Name))
-                {
-                    messageUnit?.Message = "Schema name is empty.";
-                    isValid = false;
-                }
-
-                if (schema.Kernel is not null
-                    && string.IsNullOrWhiteSpace(schema.Kernel.Name))
-                {
-                    messageUnit?.Message = "Kernel schema name is empty.";
-                    isValid = false;
-                }
+                errorMessage = "Пустые метки базы данных и схем для замены в тексте!";
+                return false;
             }
 
-            return isValid;
+            errorMessage = "";
+            return true;
         }
 
         #endregion
