@@ -3,25 +3,16 @@ using BulkRequest.Connection;
 
 namespace BulkRequest.Request
 {
-    public static class Request
+    public static partial class Request
     {
-        /// <summary>Метод генерирует перечень одиночных запросов по переданному шаблону
-        /// и выполняет их по сгенерированному перечню подключений к БД.</summary>
-        /// <typeparam name="TResult"></typeparam>
-        /// <param name="rawQueryText">"Сырой" шаблон одиночного запроса.</param>
-        /// <param name="connectionParams">Объект с параметрами генерации строк подключений.</param>
-        /// <param name="requestFromDb">Метод, выполняющий запрос к БД.</param>
-        /// <param name="resultUnit">Универсальный контейнер получения результатов операций</param>
-        /// <param name="commandTimeout"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        private static bool SafeRequest<TResult>(
+        private static bool BulkSelect<TResult>(
             string rawQueryText,
             ConnectionParams connectionParams,
-            RequestFunc<TResult> requestFromDb,
+            QueryData<TResult> queryData,
             ResultUnit<TResult> resultUnit,
             int commandTimeout,
             CancellationToken cancellationToken)
+            where TResult : class
         {
             string? exceptionMessage = null;
 
@@ -36,33 +27,48 @@ namespace BulkRequest.Request
                     return false;
                 }
 
-                bool receivedAtLeastOne = false;
-
                 foreach (SchemasConnectionInfo connectionInfo in connectionStrings)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    receivedAtLeastOne |= RunRawRequest(
+                    IEnumerable<SchemaQueryInfo> preparedQueries = QueryBuilder.GetQueriesInfo(
                         rawQueryText,
-                        connectionInfo,
-                        QueryBuilder.GetQueriesInfo,
-                        requestFromDb,
-                        out _,
-                        resultUnit,
-                        commandTimeout,
-                        cancellationToken);
+                        connectionInfo.Database?.Name ?? "",
+                        schemasName: connectionInfo.Schemas?.Select(s => s.Name),
+                        messageUnit: resultUnit);
+
+                    if (!preparedQueries.Any())
+                    {
+                        return false;
+                    }
+
+                    resultUnit.TotalCount += (uint)preparedQueries.Count();
+
+                    foreach (SchemaQueryInfo queryInfo in preparedQueries)
+                    {
+                        Select.SelectData(
+                            queryData,
+                            connectionInfo.ConnectionString,
+                            queryInfo.Text,
+                            resultUnit,
+                            commandTimeout,
+                            cancellationToken,
+                            queryAdditionalInfo: $"{connectionInfo.Database?.Name} [{queryInfo.Schema?.Name}]:");
+                        resultUnit.Count++;
+                    }
                 }
 
-                return receivedAtLeastOne;
+                return true;
             }
             catch (OperationCanceledException)
             {
-                exceptionMessage = $"Выполнение запроса прервано.";
+                exceptionMessage = "Выполнение запроса прервано.";
                 return false;
             }
             catch (Exception? ex)
             {
-                exceptionMessage = "Ошибка при инициализации запроса: ";
+                exceptionMessage =
+                    "Ошибка при инициализации запроса: ";
 
                 while (ex is not null)
                 {
@@ -79,24 +85,14 @@ namespace BulkRequest.Request
             }
         }
 
-        /// <summary>Метод генерирует перечень одиночных запросов по переданному шаблону
-        /// и асинхронно без ожидания запускает их выполение
-        /// по сгенерированному перечню подключений к БД.</summary>
-        /// <typeparam name="TResult"></typeparam>
-        /// <param name="rawQueryText">"Сырой" шаблон одиночного запроса.</param>
-        /// <param name="connectionParams">Объект с параметрами генерации строк подключений.</param>
-        /// <param name="requestFromDb">Метод, выполняющий запрос к БД.</param>
-        /// <param name="resultUnit">Универсальный контейнер получения результатов операций</param>
-        /// <param name="commandTimeout"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        private async static Task<bool> SafeRequestAsync<TResult>(
+        private async static Task<bool> BulkSelectAsync<TResult>(
             string rawQueryText,
             ConnectionParams connectionParams,
-            RequestFuncAsync<TResult> requestFromDb,
+            QueryDataAsync<TResult> queryDataAsync,
             ResultUnit<TResult> resultUnit,
             int commandTimeout,
             CancellationToken cancellationToken)
+            where TResult : class
         {
             string? exceptionMessage = null;
 
@@ -111,15 +107,13 @@ namespace BulkRequest.Request
                     return false;
                 }
 
-                foreach (SchemasConnectionInfo connectionInfo in connectionStrings)
+                foreach (DataBanksConnectionInfo connectionInfo in connectionStrings)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-
-                    _ = RunRawRequestAsync(
+                    _ = BulkQueryAsync(
                         rawQueryText,
                         connectionInfo,
-                        QueryBuilder.GetQueriesInfoAsync,
-                        requestFromDb,
+                        queryDataAsync,
                         resultUnit,
                         commandTimeout,
                         cancellationToken);
@@ -152,132 +146,49 @@ namespace BulkRequest.Request
             }
         }
 
-        private static bool RunRawRequest<TResult>(
+        private async static Task<bool> BulkQueryAsync<TResult>(
             string rawQueryText,
             SchemasConnectionInfo connectionInfo,
-            QueryInfoBuilderFunc buildQueries,
-            RequestFunc<TResult> requestFromDb,
-            out TResult? result,
+            QueryDataAsync<TResult> queryDataAsync,
             ResultUnit<TResult> resultUnit,
             int commandTimeout,
             CancellationToken cancellationToken)
+            where TResult : class
         {
-            int queriesCount = 0;
-
             try
             {
-                IEnumerable<SchemaQueryInfo> preparedQueries = buildQueries(
+                IAsyncEnumerable<SchemaQueryInfo> preparedQueries = await QueryBuilder.GetQueriesInfoAsync(
                     rawQueryText,
                     connectionInfo.Database?.Name ?? "",
-                    schemas: connectionInfo.Schemas?.Select(s => s.Name),
-                    messageUnit: resultUnit);
-
-                if (!preparedQueries.Any())
-                {
-                    result = default;
-                    return false;
-                }
-
-                queriesCount = preparedQueries.Count();
-                resultUnit.TotalCount += (uint)queriesCount;
-                result = default;
-
-                foreach (SchemaQueryInfo queryInfo in preparedQueries)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    resultUnit.Message = $"Запрос к БД {connectionInfo.Database?.Name} [{queryInfo.Schema?.Name}]:";
-                    requestFromDb(
-                        queryInfo,
-                        connectionInfo,
-                        out result,
-                        resultUnit,
-                        commandTimeout,
-                        cancellationToken);
-                }
-
-                return true;
-            }
-            catch (OperationCanceledException)
-            {
-                resultUnit.Count += (uint)queriesCount;
-                resultUnit.Message = $"{connectionInfo.Database.Name}: " +
-                    $"выполнение запроса прервано.{Environment.NewLine}";
-                result = default;
-                return false;
-            }
-        }
-
-        private async static Task RunRawRequestAsync<TResult>(
-            string rawQueryText,
-            SchemasConnectionInfo connectionInfo,
-            QueryBuilderFuncAsync buildQueries,
-            RequestFuncAsync<TResult> requestFromDb,
-            ResultUnit<TResult> resultUnit,
-            int commandTimeout,
-            CancellationToken cancellationToken)
-        {
-            int queriesCount = 0;
-
-            try
-            {
-                IAsyncEnumerable<SchemaQueryInfo> preparedQueries = await buildQueries(
-                    rawQueryText,
-                    connectionInfo.Database?.Name ?? "",
-                    schemas: connectionInfo.Schemas?.Select(s => s.Name),
+                    schemasName: connectionInfo.Schemas?.Select(s => s.Name),
                     messageUnit: resultUnit);
 
                 if (!await preparedQueries.AnyAsync(cancellationToken))
                 {
-                    resultUnit.Result = default;
+                    return false;
                 }
 
-                queriesCount = await preparedQueries.CountAsync(cancellationToken);
-                resultUnit.TotalCount += (uint)queriesCount;
+                resultUnit.TotalCount += (uint) await preparedQueries.CountAsync(cancellationToken);
 
                 await foreach (SchemaQueryInfo queryInfo in preparedQueries)
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    await requestFromDb(
-                        queryInfo,
-                        connectionInfo,
+                    bool isSuccess = await Select.SelectDataAsync(
+                        queryDataAsync,
+                        connectionInfo.ConnectionString,
+                        queryInfo.Text,
                         resultUnit,
                         commandTimeout,
-                        cancellationToken);
+                        cancellationToken,
+                        queryAdditionalInfo: $"{connectionInfo.Database?.Name} [{queryInfo.Schema?.Name}]:");
+                    resultUnit.Count++;
                 }
+
+                return true;
             }
-            catch (OperationCanceledException)
+            catch(Exception)
             {
-                resultUnit.Count += (uint)queriesCount;
-                resultUnit.Message = $"{connectionInfo.Database?.Name}: " +
-                    $"выполнение запроса прервано.{Environment.NewLine}";
+                return false;
             }
         }
-
-        private delegate IEnumerable<SchemaQueryInfo> QueryInfoBuilderFunc(
-            string rawQueryText,
-            string databaseName,
-            IEnumerable<string>? schemas = null,
-            IMessageUnit? messageUnit = null);
-        private delegate bool RequestFunc<TResult>(
-            SchemaQueryInfo queryInfo,
-            SchemasConnectionInfo connectionInfo,
-            out TResult? result,
-            ResultUnit<TResult> resultUnit,
-            int commandTimeout,
-            CancellationToken cancellationToken);
-
-        private delegate Task<IAsyncEnumerable<SchemaQueryInfo>> QueryBuilderFuncAsync(
-            string rawQueryText,
-            string databaseName,
-            IEnumerable<string>? schemas = null,
-            IMessageUnit? messageUnit = null);
-        private delegate Task RequestFuncAsync<TResult>(
-            SchemaQueryInfo queryInfo,
-            SchemasConnectionInfo connectionInfo,
-            ResultUnit<TResult> resultUnit,
-            int commandTimeout,
-            CancellationToken cancellationToken);
     }
 }
