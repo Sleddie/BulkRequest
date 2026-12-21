@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:win="clr-namespace:System.Windows;assembly=PresentationFramework">
+    <sys:Double x:Key="DefaultMarginValue">6</sys:Double>
+    <sys:Double x:Key="DefaultPaddingValue">4</sys:Double>
+    <sys:Double x:Key="ActiveBorderThicknessValue">2</sys:Double>
+    <sys:Double x:Key="DisplayBorderThicknessValue">1</sys:Double>
+    <sys:Double x:Key="IconHeight">20</sys:Double>
+    <sys:Double x:Key="ButtonHeight">28</sys:Double>
+    <sys:Double x:Key="CheckBoxHeight">15</sys:Double>
+    <sys:Double x:Key="ScrollBarWidth">14</sys:Double>
+    <win:Thickness x:Key="DefaultMargin" Left="{StaticResource DefaultMarginValue}" Top="{StaticResource DefaultMarginValue}" Right="{StaticResource DefaultMarginValue}" Bottom="{StaticResource DefaultMarginValue}"/>
+    <win:Thickness x:Key="DefaultPadding" Left="{StaticResource DefaultPaddingValue}" Top="{StaticResource DefaultPaddingValue}" Right="{StaticResource DefaultPaddingValue}" Bottom="{StaticResource DefaultPaddingValue}"/>
+    <win:Thickness x:Key="WidePadding" Left="{StaticResource DefaultMarginValue}" Top="{StaticResource DefaultPaddingValue}" Right="{StaticResource DefaultMarginValue}" Bottom="{StaticResource DefaultPaddingValue}"/>
+    <win:Thickness x:Key="ActiveControlBorder" Left="{StaticResource ActiveBorderThicknessValue}" Top="{StaticResource ActiveBorderThicknessValue}" Right="{StaticResource ActiveBorderThicknessValue}" Bottom="{StaticResource ActiveBorderThicknessValue}"/>
+    <win:Thickness x:Key="DisplayControlBorder" Left="{StaticResource DisplayBorderThicknessValue}" Top="{StaticResource DisplayBorderThicknessValue}" Right="{StaticResource DisplayBorderThicknessValue}" Bottom="{StaticResource DisplayBorderThicknessValue}"/>
+    <win:CornerRadius x:Key="OuterBorderCornerRadius" TopLeft="{StaticResource DefaultMarginValue}" TopRight="{StaticResource DefaultMarginValue}" BottomRight="{StaticResource DefaultMarginValue}" BottomLeft="{StaticResource DefaultMarginValue}"/>
+    <win:CornerRadius x:Key="InnerBorderCornerRadius" TopLeft="{StaticResource ActiveBorderThicknessValue}" TopRight="{StaticResource ActiveBorderThicknessValue}" BottomRight="{StaticResource ActiveBorderThicknessValue}" BottomLeft="{StaticResource ActiveBorderThicknessValue}"/>
+    <win:CornerRadius x:Key="RoundBorderCornerRadius">64</win:CornerRadius>
+</ResourceDictionary>
