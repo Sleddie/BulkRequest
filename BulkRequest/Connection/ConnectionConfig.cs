@@ -28,7 +28,7 @@ namespace BulkRequest.Connect
         public static void SetUsernamePassword(
             string username,
             string password) =>
-            Connection.SetUsernamePassword(username, password);
+            ConnectionBuilder.SetUsernamePassword(username, password);
 
         public static ICollection<ServerInfo> Servers(string serversGroupName)
         {
