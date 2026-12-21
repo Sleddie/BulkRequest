@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <FontFamily x:Key="GeneralFontFamily">Cascadia Mono</FontFamily>
+    <sys:Double x:Key="GeneralFontSize">12</sys:Double>
+    <FontFamily x:Key="EditorTextFontFamily">Cascadia Code</FontFamily>
+    <sys:Double x:Key="EditorTextFontSize">14</sys:Double>
+    <FontFamily x:Key="DisplayTableFontFamily">Cascadia Mono</FontFamily>
+    <sys:Double x:Key="DisplayTableFontSize">13</sys:Double>
+</ResourceDictionary>
