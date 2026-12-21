@@ -18,7 +18,7 @@ namespace BulkRequest.Request
 
             try
             {
-                ICollection<SchemasConnectionInfo>? connectionStrings = Connection.GetConnectionStringsInfo(
+                ICollection<SchemasConnectionInfo>? connectionStrings = ConnectionBuilder.GetConnectionStringsInfo(
                     connectionParams,
                     resultUnit);
 
@@ -98,7 +98,7 @@ namespace BulkRequest.Request
 
             try
             {
-                ICollection<SchemasConnectionInfo>? connectionStrings = Connection.GetConnectionStringsInfo(
+                ICollection<SchemasConnectionInfo>? connectionStrings = ConnectionBuilder.GetConnectionStringsInfo(
                     connectionParams,
                     resultUnit);
 
