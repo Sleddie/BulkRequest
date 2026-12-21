@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\DefaultSolutions\DefaultSolutions\DefaultSolutions.csproj" />
+    <ProjectReference Include="..\..\Defement\Defement.FilesAndDirectories\Defement.FilesAndDirectories.csproj" />
   </ItemGroup>
 
 </Project>
