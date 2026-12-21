@@ -1,5 +1,4 @@
 ﻿using BulkRequest.Config;
-using DefaultSolutions;
 
 namespace BulkRequest.Connect
 {
