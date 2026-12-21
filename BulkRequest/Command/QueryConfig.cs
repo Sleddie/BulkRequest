@@ -1,8 +1,10 @@
-﻿using DefaultSolutions;
+﻿using BulkRequest.Config;
+using EcoSQL.Connect.Config;
+using System.Text.Json;
 
 namespace BulkRequest.Command
 {
-    public partial static class QueryBuilder
+    public static partial class QueryBuilder
     {
         /// <summary>Имя файла конфигурации схем в базах данных.</summary>
         internal const string ConfigFileName = "schema.config.json";
@@ -49,7 +51,7 @@ namespace BulkRequest.Command
                     continue;
                 }
 
-                schemas.AddRange(dbSchemasInfo.Banks.Keys);
+                schemas.AddRange(dbSchemasInfo.StructuredSchemas.Keys);
             }
 
             return schemas;
@@ -116,27 +118,27 @@ namespace BulkRequest.Command
 
         private static bool GetFullConfig(
             string? configFileName,
-            out Dictionary<string, DatabaseBanksInfo>? dataBanksConfig,
+            out Dictionary<string, DatabaseSchemasInfo>? schemasConfig,
             out string errorMessage)
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(configFileName))
                 {
-                    dataBanksConfig = null;
+                    schemasConfig = null;
                     errorMessage = "Пустой путь к конфигурационному файлу!";
                     return false;
                 }
 
                 string configJsonString = File.ReadAllText(configFileName);
-                dataBanksConfig = JsonSerializer
-                    .Deserialize<Dictionary<string, DatabaseBanksInfo>>(configJsonString);
+                schemasConfig = JsonSerializer
+                    .Deserialize<Dictionary<string, DatabaseSchemasInfo>>(configJsonString);
                 errorMessage = "";
-                return dataBanksConfig != null;
+                return schemasConfig != null;
             }
             catch (Exception ex)
             {
-                dataBanksConfig = null;
+                schemasConfig = null;
                 errorMessage = ex.Message;
                 return false;
             }
@@ -144,29 +146,29 @@ namespace BulkRequest.Command
 
         private static bool GetDatabaseConfig(
             string dbName,
-            out DatabaseBanksInfo? dbBanksConfig,
+            out DatabaseSchemasInfo? dbSchemasInfo,
             out string errorMessage)
         {
             if (string.IsNullOrWhiteSpace(dbName))
             {
-                dbBanksConfig = null;
+                dbSchemasInfo = null;
                 errorMessage = "Пустое имя базы данных!";
                 return false;
             }
 
-            if (DataBanksConfig == null ||
-                DataBanksConfig.Count == 0)
+            if (SchemasConfig == null ||
+                SchemasConfig.Count == 0)
             {
-                dbBanksConfig = null;
+                dbSchemasInfo = null;
                 errorMessage = "Получена пустая конфигурация банков данных!";
                 return false;
             }
 
             bool dbFound =
-                DataBanksConfig.TryGetValue(
+                SchemasConfig.TryGetValue(
                     dbName,
-                    out dbBanksConfig) ||
-                dbBanksConfig != null;
+                    out dbSchemasInfo) ||
+                dbSchemasInfo != null;
 
             if (dbFound)
             {
