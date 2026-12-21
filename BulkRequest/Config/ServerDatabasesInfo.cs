@@ -1,16 +1,6 @@
-using System.Text.Json.Serialization;
+using EcoSQL.Connect.Config;
 
-namespace BulkRequest.Config;
-
-internal class ServerDatabasesInfo : ServerInfo, IJsonOnDeserialized
+namespace BulkRequest.Config
 {
-    public required Dictionary<string, DatabaseInfo> Databases { get; init; }
-
-    public void OnDeserialized()
-    {
-        foreach (DatabaseInfo db in Databases.Values)
-        {
-            db.Server = this;
-        }
-    }
+    internal class ServerDatabasesInfo : ServerInfo { }
 }
