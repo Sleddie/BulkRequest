@@ -1,0 +1,59 @@
+<Window x:Class="BulkRequest.App.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BulkRequest.App.Wpf"
+        mc:Ignorable="d"
+        Title="Bulk Request" Height="800" Width="1200" WindowState="Maximized" Icon="/Design/cargo-ship2-32.png"
+        Style="{DynamicResource DefaultWindowStyle}"
+        Loaded="Window_Loaded" PreviewKeyDown="Window_PreviewKeyDown" KeyUp="Window_KeyUp" Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5*"/>
+            <ColumnDefinition Width="8*"/>
+        </Grid.ColumnDefinitions>
+        <GridSplitter Grid.Row="0" Width="12" Margin="-6,0" HorizontalAlignment="Right" VerticalAlignment="Stretch"/>
+        <DockPanel Grid.Column="0">
+            <local:RequestSettingsEditor x:Name="_requestSettingsEditor" RequestTimeout="1800"/>
+        </DockPanel>
+        <DockPanel Grid.Column="1">
+            <local:AdvancedTabControl x:Name="_mainTabControl">
+                <local:AdvancedTabItem HeaderText="Редактирование запроса">
+                    <local:QueryTextEditor x:Name="_queryTextEditor"/>
+                </local:AdvancedTabItem>
+                <local:AdvancedTabItem HeaderText="Подготовленные запросы">
+                    <local:TextCollectionViewer x:Name="_generatedQueriesCollectionViewer"/>
+                </local:AdvancedTabItem>
+                <local:AdvancedTabItem HeaderText="Результат">
+                    <local:TableViewer x:Name="_tableViewer"/>
+                </local:AdvancedTabItem>
+                <local:AdvancedTabItem HeaderText="Сообщения">
+                    <local:LogViewer x:Name="_logViewer"/>
+                </local:AdvancedTabItem>
+            </local:AdvancedTabControl>
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft" Grid.Column="1" Height="{DynamicResource ButtonHeight}" Margin="{DynamicResource DefaultMargin}" VerticalAlignment="Top" HorizontalAlignment="Right">
+            <Border x:Name="_copyrightIconBorder" Background="{DynamicResource AccentBrush}" BorderThickness="0" Margin="2,0" Padding="{DynamicResource DefaultPadding}" CornerRadius="{DynamicResource RoundBorderCornerRadius}" FlowDirection="LeftToRight"
+                    MouseEnter="CopyrightIcon_MouseEnter" MouseLeave="CopyrightIcon_MouseLeave">
+                <Path Data="{DynamicResource CopyrightIconVector}" Style="{DynamicResource IconPathStyle}"/>
+            </Border>
+            <Button BorderThickness="0" Margin="2,0" FlowDirection="LeftToRight"
+                    Style="{DynamicResource RoundButtonStyle}"
+                    Click="ThemeSwitchButton_Click">
+                <Path Data="{DynamicResource ThemeIconVector}" Style="{DynamicResource IconPathStyle}"/>
+            </Button>
+            <Button BorderThickness="0" Margin="2,0" FlowDirection="LeftToRight"
+                    Style="{DynamicResource RoundButtonStyle}"
+                    Click="HelpButton_Click">
+                <Path Data="{DynamicResource HelpIconVector}" Style="{DynamicResource IconPathStyle}"/>
+            </Button>
+        </StackPanel>
+        <Popup x:Name="_copyrightPopup" PlacementTarget="{Binding ElementName=_copyrightIconBorder}"
+               MouseLeave="IconCopyrightPopup_MouseLeave">
+            <Border Background="{DynamicResource AccentBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource DisplayControlBorder}" Padding="{DynamicResource DefaultPadding}">
+                <TextBlock x:Name="_copyrightPopupTextBlock"/>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>
