@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace BulkRequest.WpfApp.CheckListBoxControl
+namespace BulkRequest.App.Wpf.CheckListBoxControl
 {
     public class CustomCheckListBoxItem<TSourceItem> : ListBoxItem
     {
