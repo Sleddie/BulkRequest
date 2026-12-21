@@ -1,4 +1,5 @@
 select
+	'[db]' DataBase,
 	p1.val_prm UserGuid,
 	ch.balance - (ch.sum_real + ch.reval + ch.real_charge) CurrentDebt,
 	a.paycode PayCode,
