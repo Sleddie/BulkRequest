@@ -71,7 +71,7 @@ namespace BulkRequest.Connect
                             out connectionStrings,
                             out errorMessage);
                         break;
-                    case ConnectionMode.Group:
+                    case ConnectionMode.Bulk:
                         connectionStringBuilt = GetAllServersConnectionStrings(
                             connectionParams.Group,
                             out connectionStrings,
@@ -108,7 +108,7 @@ namespace BulkRequest.Connect
         #region Specific
 
         /// <summary>Для режимов <see cref="ConnectionMode.Schema"/>
-        /// или <see cref="ConnectionMode.Single"/>.</summary>
+        /// или <see cref="ConnectionMode.Database"/>.</summary>
         internal static bool GetConnectionStrings(
             string groupName,
             string[] databasesNames,
@@ -173,7 +173,7 @@ namespace BulkRequest.Connect
             return connectionStrings.Count > 0;
         }
 
-        /// <summary>Для режима <see cref="ConnectionMode.Group"/>.</summary>
+        /// <summary>Для режима <see cref="ConnectionMode.Bulk"/>.</summary>
         internal static bool GetAllServersConnectionStrings(
             string groupName,
             out ICollection<SchemasConnectionInfo> connectionStrings,
