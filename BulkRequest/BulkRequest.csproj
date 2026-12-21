@@ -4,17 +4,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>4.0</Version>
+    <Version>5.0.0-preview.1</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
 	  <PackageReference Include="EcoSQL.Connect.Item.NET10" Version="2.0.0"/>
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\Defement\Defement.FilesAndDirectories\Defement.FilesAndDirectories.csproj" />
   </ItemGroup>
 
 </Project>
