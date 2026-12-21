@@ -3,6 +3,10 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Database and Schemas configuration files (for BulkRequest)
+database.config.json
+schemas.config.json
+
 # User-specific files
 *.rsuser
 *.suo
