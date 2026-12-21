@@ -89,87 +89,6 @@ namespace BulkRequest.Request
                 GetQueriesInfo(rawQuery, dbName, schemasName, messageUnit)
                 .ToAsyncEnumerable());
 
-        public static IEnumerable<string> GetUnionAllQueries(
-            string rawQuery,
-            ConnectionParams connectionParams,
-            IMessageUnit? messageUnit = null)
-        {
-            IEnumerable<DatabaseInfo>? affectedDatabases =
-                ConnectionConfiguration.GetDatabasesInfo(
-                    connectionParams,
-                    messageUnit);
-
-            if (affectedDatabases is null)
-            {
-                return [];
-            }
-
-            List<string> queries = [];
-
-            foreach (DatabaseInfo affectedDb in affectedDatabases)
-            {
-                string dbUnionAllQuery = GetUnionAllQuery(
-                    rawQuery,
-                    affectedDb.Name,
-                    messageUnit);
-
-                if (string.IsNullOrWhiteSpace(dbUnionAllQuery))
-                {
-                    continue;
-                }
-
-                queries.Add(dbUnionAllQuery);
-            }
-
-            return queries;
-        }
-
-        public static string GetUnionAllQuery(
-            string rawQuery,
-            string dbName,
-            IMessageUnit? messageUnit = null)
-        {
-            bool queriesPrepared = GetQueriesForAllSchemas(
-                rawQuery,
-                dbName,
-                out IEnumerable<string> preparedQueries,
-                out string errorMessage);
-
-            if (!queriesPrepared ||
-                !preparedQueries.Any())
-            {
-                if (string.IsNullOrWhiteSpace(errorMessage))
-                {
-                    messageUnit?.Message = $"БД {dbName}: пустой перечень запросов!";
-                }
-                else
-                {
-                    messageUnit?.Message = $"БД {dbName}: {errorMessage}";
-                }
-
-                return "";
-            }
-
-            StringBuilder preparedUnionAllQueryBuilder = new();
-
-            foreach (string preparedQuery in preparedQueries)
-            {
-                if (!string.IsNullOrWhiteSpace(preparedQuery))
-                {
-                    if (preparedUnionAllQueryBuilder.Length > 0)
-                    {
-                        preparedUnionAllQueryBuilder.AppendLine(" UNION ALL ");
-                    }
-
-                    preparedUnionAllQueryBuilder.AppendLine(preparedQuery);
-                }
-            }
-
-            messageUnit?.Message =
-                $"БД {dbName}: сгенерирован 1 UNION ALL запрос.{Environment.NewLine}";
-            return preparedUnionAllQueryBuilder.ToString();
-        }
-
         public static IEnumerable<SchemaQueryInfo> GetUnionAllQueriesInfo(
             string rawQuery,
             ConnectionParams connectionParams,
@@ -306,138 +225,125 @@ namespace BulkRequest.Request
             return unionAllQuery is null ? [] : [unionAllQuery];
         }
 
-        public static bool GetQueriesForAllSchemas(
-            string rawQuery,
-            string dbName,
-            out IEnumerable<string> preparedQueries,
-            out string errorMessage)
-        {
-            if (!CheckArguments(
-                rawQuery,
-                DatabaseMark,
-                SchemaMark,
-                KernelMark,
-                out errorMessage))
-            {
-                preparedQueries = [];
-                return false;
-            }
-
-            if (!GetDatabaseConfig(
-                dbName,
-                out DatabaseSchemasInfo? dbSchemasInfo
-                out errorMessage) ||
-                dbSchemasInfo == null)
-            {
-                preparedQueries = [];
-                return false;
-            }
-
-            List<string> filledQueries;
-
-            if (!string.IsNullOrWhiteSpace(SchemaMark) &&
-                rawQuery.Contains(SchemaMark))
-            {
-                filledQueries = FillQueries(
-                    rawQuery,
-                    dbSchemasInfo,
-                    out errorMessage,
-                    dbMark: DatabaseMark,
-                    schemaMark: SchemaMark,
-                    kernelMark: KernelMark);
-            }
-            else
-            {
-                filledQueries =
-                [
-                    FillQuery(
-                        rawQuery,
-                        dbSchemasInfo.Name,
-                        dbSchemasInfo.Kernel,
-                        out errorMessage,
-                        dbMark: DatabaseMark,
-                        schemaMark: SchemaMark,
-                        kernelMark: KernelMark)
-                ];
-            }
-
-            preparedQueries = filledQueries;
-            return filledQueries.Count > 0;
-        }
         #region private
 
         #region FillQuery
 
-        private static string FillQuery(
-            this RawQuerySettings rawQuery,
-            SchemaInfo schema,
-            IMessageUnit? messageUnit = null)
+        private static SchemaQueryInfo? FillQueryInfo(
+            string rawQuery,
+            string dbName,
+            StructuredSchemaInfo? schemaInfo,
+            out string errorMessage,
+            string dbMark = DefaultDatabaseMark,
+            string schemaMark = DefaultSchemaMark,
+            string kernelMark = DefaultKernelMark)
         {
-            if (!CheckArguments(rawQuery, schema, messageUnit))
+            if (!CheckArguments(
+                rawQuery,
+                dbMark,
+                schemaMark,
+                kernelMark,
+                out errorMessage))
             {
-                return rawQuery;
+                return null;
+            }
+
+            if (schemaInfo == null ||
+                string.IsNullOrWhiteSpace(schemaInfo.Name))
+            {
+                errorMessage = $"Нет сведений о схеме!";
+                return null;
+            }
+
+            if (schemaInfo.Kernel != null)
+            {
+                if (string.IsNullOrWhiteSpace(schemaInfo.Kernel.Name))
+                {
+                    errorMessage = $"Нет сведений о ЦЕНТРАЛЬНОЙ схеме!";
+                    return null;
+                }
             }
 
             StringBuilder preparedQueryBuilder = new(rawQuery);
-            bool isKernel = schema.Kernel is null;
 
-            if (!isKernel
-                && !string.IsNullOrWhiteSpace(rawQuery.LocaleMark)
-                && rawQuery.Query.Contains(rawQuery.LocaleMark))
+            if (rawQuery.Contains(schemaMark) // Проверяем исходный текст, так как подстановки пока не было
+                && !string.IsNullOrWhiteSpace(schemaMark))
             {
-                preparedQueryBuilder.Replace(
-                    rawQuery.LocaleMark,
-                    schema.Name);
+                preparedQueryBuilder.Replace(schemaMark, schemaInfo.Name);
+            }
+            else if (schemaInfo.Kernel == null
+                && !string.IsNullOrWhiteSpace(kernelMark))
+            {
+                preparedQueryBuilder.Replace(kernelMark, schemaInfo.Name);
             }
 
-            if (!string.IsNullOrWhiteSpace(rawQuery.KernelMark))
+            if (!string.IsNullOrWhiteSpace(schemaInfo.Kernel?.Name)
+                && !string.IsNullOrWhiteSpace(kernelMark))
             {
-                if (!isKernel)
-                {
-                    preparedQueryBuilder.Replace(
-                        rawQuery.KernelMark,
-                        schema.Kernel!.Name);
-                }
-                else
-                {
-                    preparedQueryBuilder.Replace(
-                        rawQuery.KernelMark,
-                        schema.Name);
-                }
+                preparedQueryBuilder.Replace(kernelMark, schemaInfo.Kernel.Name);
             }
 
-            return preparedQueryBuilder.ToString();
+            if (!string.IsNullOrWhiteSpace(dbName)
+                && !string.IsNullOrWhiteSpace(dbMark))
+            {
+                preparedQueryBuilder.Replace(dbMark, dbName);
+            }
+
+            errorMessage = "";
+            return new()
+            {
+                Schema = schemaInfo,
+                Text = preparedQueryBuilder.ToString()
+            };
         }
 
-        private static IEnumerable<string> FillQueries(
-            this RawQuerySettings rawQuery,
+        private static List<SchemaQueryInfo> FillQueriesInfo(
+            string query,
             DatabaseSchemasInfo database,
-            IMessageUnit? messageUnit = null)
+            IEnumerable<string>? schemas,
+            out string errorMessage,
+            string dbMark = DefaultDatabaseMark,
+            string schemaMark = DefaultSchemaMark,
+            string kernelMark = DefaultKernelMark)
         {
-            if (!CheckArguments(rawQuery, messageUnit: messageUnit))
+            if (!CheckArguments(
+                query,
+                dbMark,
+                schemaMark,
+                kernelMark,
+                out errorMessage))
             {
                 return [];
             }
 
-            List<string> preparedQueries = [];
-
-            if (!string.IsNullOrWhiteSpace(rawQuery.LocaleMark)
-                && rawQuery.Query.Contains(rawQuery.LocaleMark))
+            if (database == null)
             {
-                foreach (SchemaInfo schema in database.Schemas.Values)
+                errorMessage = "Нет информации о базе данных и перечне стендов!";
+                return [];
+            }
+
+            IEnumerable<StructuredSchemaInfo> structuredSchemas = Schemas(database, schemas);
+            List<SchemaQueryInfo> queries = [];
+
+            foreach (StructuredSchemaInfo schema in structuredSchemas)
+            {
+                SchemaQueryInfo? filledQuery = FillQueryInfo(
+                    query,
+                    database.Name,
+                    schema,
+                    out _,
+                    dbMark: dbMark,
+                    schemaMark: schemaMark,
+                    kernelMark: kernelMark);
+
+                if (filledQuery is not null)
                 {
-                    preparedQueries.Add(rawQuery
-                        .FillQuery(schema, messageUnit));
+                    queries.Add(filledQuery);
                 }
             }
-            else if (!string.IsNullOrWhiteSpace(rawQuery.KernelMark)
-                && rawQuery.Query.Contains(rawQuery.KernelMark))
-            {
-                preparedQueries.Add(rawQuery
-                    .FillQuery(database.Kernel, messageUnit));
-            }
 
-            return preparedQueries;
+            errorMessage = "";
+            return queries;
         }
 
         #endregion
