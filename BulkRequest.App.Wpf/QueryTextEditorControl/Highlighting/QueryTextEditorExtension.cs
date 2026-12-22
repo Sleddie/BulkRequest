@@ -1,4 +1,3 @@
-using BulkRequest.AppDefaultImplementation;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
