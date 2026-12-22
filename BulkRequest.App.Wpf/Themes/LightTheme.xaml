@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--#region Colours-->
+    <Color x:Key="AccentColor">#84D0F8</Color>
+    <Color x:Key="BackgroundColor">White</Color>
+    <Color x:Key="TextColor">Black</Color>
+    <Color x:Key="ContrastColor">#003264</Color>
+    <Color x:Key="ContrastTextColor">White</Color>
+    <Color x:Key="SelectionColor">#7B009DF0</Color>
+    <Color x:Key="SelectionTextColor">Black</Color>
+    <Color x:Key="TriggerBorderColor">#FF20A0E0</Color>
+    <Color x:Key="TriggerColor">#FFDCF0FF</Color>
+    <Color x:Key="ServerIpMarkColor">Cyan</Color>
+    <Color x:Key="ServerPortMarkColor">SandyBrown</Color>
+    <Color x:Key="DatabaseMarkColor">PaleGreen</Color>
+    <Color x:Key="KernelSchemaMarkColor">Tomato</Color>
+    <Color x:Key="LocalSchemaMarkColor">SkyBlue</Color>
+    <Color x:Key="YearMarkColor">Gold</Color>
+    <Color x:Key="MonthMarkColor">LightPink</Color>
+    <Color x:Key="TestColor">Red</Color>
+    <!--#endregion-->
+    <!--#region Brushes-->
+    <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource ContrastColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="SelectionBrush" Color="{DynamicResource SelectionColor}"/>
+    <SolidColorBrush x:Key="SelectionTextBrush" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="HighlightBackgroundBrush" Color="{DynamicResource AccentColor}" Opacity="0.4"/>
+    <SolidColorBrush x:Key="HighlightTextBrush" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="ContrastBackgroundBrush" Color="{DynamicResource ContrastColor}"/>
+    <SolidColorBrush x:Key="ContrastForegroundBrush" Color="{DynamicResource ContrastTextColor}"/>
+    <SolidColorBrush x:Key="InactiveBorderBrush" Color="{DynamicResource TriggerBorderColor}" Opacity="0.6"/>
+    <SolidColorBrush x:Key="InactiveBackgroundBrush" Color="{DynamicResource BackgroundColor}" Opacity="0.5"/>
+    <SolidColorBrush x:Key="InactiveForegroundBrush" Color="{DynamicResource ContrastColor}" Opacity="0.6"/>
+    <SolidColorBrush x:Key="ButtonHoverBorderBrush" Color="{DynamicResource TriggerBorderColor}"/>
+    <SolidColorBrush x:Key="ButtonHoverBackgroundBrush" Color="{DynamicResource TriggerColor}"/>
+    <SolidColorBrush x:Key="ButtonHoverForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedBorderBrush" Color="{DynamicResource ContrastColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedBackgroundBrush" Color="{DynamicResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{DynamicResource SelectionColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{DynamicResource SelectionColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="TestBrush" Color="{DynamicResource TestColor}"/>
+    <!--#endregion-->
+    <!--#region Icons-->
+    <Geometry x:Key="ThemeIconVector">
+        M 0,15 A 1,1 0 1 1 30,15 A 1,1 0 1 1 0,15 Z
+        
+        M  0,15  h  8
+        M 15, 0  v  8
+        M 30,15  h -8
+        M 15,30  v -8
+        M  4.4, 4.4 l  5.7, 5.7
+        M 25.6, 4.4 l -5.7, 5.7
+        M 25.6,25.6 l -5.7,-5.7
+        M  4.4,25.6 l  5.7,-5.7
+        <!--
+        M 15,15  h  8
+        M 15,15  v  8
+        M 15,15  h -8
+        M 15,15  v -8
+        M 15,15 l  5.7, 5.7
+        M 15,15 l -5.7, 5.7
+        M 15,15 l -5.7,-5.7
+        M 15,15 l  5.7,-5.7-->
+    </Geometry>
+    <!--#endregion-->
+</ResourceDictionary>
