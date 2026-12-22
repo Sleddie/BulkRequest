@@ -1,6 +1,6 @@
 using BulkRequest.App.Wpf.Preferences;
-using BulkRequest.App.Wpf.TableViewerControl;
-using BulkRequest.App.Wpf.TextCollectionViewerControl;
+using BulkRequest.App.Wpf.TableView;
+using BulkRequest.App.Wpf.TextCollectionView;
 using BulkRequest.App.Wpf.Themes;
 using System.ComponentModel;
 using System.Windows;
