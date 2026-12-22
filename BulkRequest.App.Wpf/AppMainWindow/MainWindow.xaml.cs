@@ -2,6 +2,7 @@ using BulkRequest.App.Wpf.Preferences;
 using BulkRequest.App.Wpf.TableView;
 using BulkRequest.App.Wpf.TextCollectionView;
 using BulkRequest.App.Wpf.Themes;
+using Defement.Controls.Wpf.DialogWindow;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
