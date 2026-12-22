@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.Confirm
 {
     public partial class ConfirmationWindow : Window
     {

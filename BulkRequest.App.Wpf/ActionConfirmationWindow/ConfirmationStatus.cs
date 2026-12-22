@@ -1,4 +1,4 @@
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.Confirm
 {
     public enum ConfirmationStatus
     {
