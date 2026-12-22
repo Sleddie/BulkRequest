@@ -14,7 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BulkRequest.App.Base\BulkRequest.App.Base.csproj" />
-    <ProjectReference Include="..\BulkRequest\BulkRequest.csproj" />
   </ItemGroup>
 
   <ItemGroup>
