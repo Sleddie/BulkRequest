@@ -1,4 +1,6 @@
 using BulkRequest.App.Wpf.Preferences;
+using Defement.Controls.Wpf.DialogControl;
+using Defement.Controls.Wpf.DialogWindow;
 using Defement.FilesAndDirectories;
 using Microsoft.Win32;
 using System.ComponentModel;
