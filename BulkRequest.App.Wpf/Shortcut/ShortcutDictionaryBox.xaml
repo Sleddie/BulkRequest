@@ -1,0 +1,17 @@
+<UserControl x:Class="BulkRequest.App.Wpf.ShortcutDictionaryBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BulkRequest.WpfApp"
+             mc:Ignorable="d"
+             Style="{DynamicResource UserControlWindowStyle}">
+    <ListView x:Name="_shortcutDictionaryListView">
+        <ListView.View>
+            <GridView>
+                <GridViewColumn Header="Действие" DisplayMemberBinding="{Binding Description}"/>
+                <GridViewColumn Header="Сочетание клавиш" DisplayMemberBinding="{Binding HotkeyString}"/>
+            </GridView>
+        </ListView.View>
+    </ListView>
+</UserControl>
