@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--#region Colours-->
+    <Color x:Key="AccentColor">#0460B0</Color>
+    <Color x:Key="BackgroundColor">#040818</Color>
+    <Color x:Key="TextColor">#CCEEFF</Color>
+    <Color x:Key="ContrastColor">#88DDFF</Color>
+    <Color x:Key="ContrastTextColor">Black</Color>
+    <Color x:Key="SelectionColor">#A8048DFF</Color>
+    <Color x:Key="SelectionTextColor">White</Color>
+    <Color x:Key="TriggerBorderColor">#FF286088</Color>
+    <Color x:Key="TriggerColor">#FF0A3054</Color>
+    <Color x:Key="ServerIpMarkColor">DarkCyan</Color>
+    <Color x:Key="ServerPortMarkColor">DarkRed</Color>
+    <Color x:Key="DatabaseMarkColor">Green</Color>
+    <Color x:Key="KernelSchemaMarkColor">OrangeRed</Color>
+    <Color x:Key="LocalSchemaMarkColor">RoyalBlue</Color>
+    <Color x:Key="YearMarkColor">DarkViolet</Color>
+    <Color x:Key="MonthMarkColor">Olive</Color>
+    <Color x:Key="TestColor">Red</Color>
+    <!--#endregion-->
+    <!--#region Brushes-->
+    <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource ContrastColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="SelectionBrush" Color="{DynamicResource SelectionColor}"/>
+    <SolidColorBrush x:Key="SelectionTextBrush" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="HighlightBackgroundBrush" Color="{DynamicResource AccentColor}" Opacity="0.6"/>
+    <SolidColorBrush x:Key="HighlightTextBrush" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="ContrastBackgroundBrush" Color="{DynamicResource ContrastTextColor}"/>
+    <SolidColorBrush x:Key="ContrastForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="InactiveBorderBrush" Color="{DynamicResource TriggerBorderColor}" Opacity="0.6"/>
+    <SolidColorBrush x:Key="InactiveBackgroundBrush" Color="{DynamicResource BackgroundColor}" Opacity="0.5"/>
+    <SolidColorBrush x:Key="InactiveForegroundBrush" Color="{DynamicResource ContrastColor}" Opacity="0.6"/>
+    <SolidColorBrush x:Key="ButtonHoverBorderBrush" Color="{DynamicResource ContrastColor}"/>
+    <SolidColorBrush x:Key="ButtonHoverBackgroundBrush" Color="{DynamicResource TriggerColor}"/>
+    <SolidColorBrush x:Key="ButtonHoverForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedBorderBrush" Color="{DynamicResource ContrastColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedBackgroundBrush" Color="{DynamicResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedForegroundBrush" Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{DynamicResource SelectionColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{DynamicResource SelectionColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{DynamicResource SelectionTextColor}"/>
+    <SolidColorBrush x:Key="TestBrush" Color="Red"/>
+    <!--#endregion-->
+    <!--#region Icons-->
+    <Geometry x:Key="ThemeIconVector">
+        M 0,15 A 1,1 0 1 1 30,15 A 1,1 0 1 1 0,15 Z
+        M 4,8 A 1,1 0 1 1 14,8 A 1,1 0 1 1 4,8 Z
+        M 10,20 A 1,1 0 1 1 13,20 A 1,1 0 1 1 10,20 Z
+        M 20,21 A 1,1 0 1 1 26,21 A 1,1 0 1 1 20,21 Z
+        M 18,11 A 1,1 0 1 1 24,11 A 1,1 0 1 1 18,11 Z
+    </Geometry>
+    <!--#endregion-->
+</ResourceDictionary>
