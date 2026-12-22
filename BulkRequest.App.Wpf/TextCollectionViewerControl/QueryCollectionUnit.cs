@@ -4,7 +4,7 @@ using EcoSQL.Request;
 
 namespace BulkRequest.App.Wpf.TextCollectionView
 {
-    public class QueryCollectionUnit : ResultUnit<DataBankQueryInfo>
+    public class QueryCollectionUnit : ResultUnit<SchemaQueryInfo>
     {
         public TextCollectionViewer? OutputControl
         {
@@ -21,11 +21,11 @@ namespace BulkRequest.App.Wpf.TextCollectionView
             }
         }
 
-        private void QueryCollectionUnit_ResultChanged(DataBankQueryInfo? newQuery)
+        private void QueryCollectionUnit_ResultChanged(SchemaQueryInfo? newQuery)
         {
             if (newQuery is not null)
             {
-                DatabaseInfo? db = newQuery.Bank?.Database;
+                DatabaseInfo? db = newQuery.Schema?.Database;
                 OutputControl?.AddNewTextAsync(
                     newQuery.Text,
                     db is null ? null : $"БД: {db.Name}");
