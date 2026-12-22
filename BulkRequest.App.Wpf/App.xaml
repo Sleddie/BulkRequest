@@ -2,6 +2,8 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:BulkRequest.App.Wpf"
+             xmlns:defement_control="clr-namespace:Defement.Controls.Wpf.DialogControl;assembly=Defement.Controls.Wpf"
+             xmlns:defement_window="clr-namespace:Defement.Controls.Wpf.DialogWindow;assembly=Defement.Controls.Wpf"
              ShutdownMode="OnMainWindowClose" Startup="Application_Startup" Exit="Application_Exit">
     <Application.Resources>
         <ResourceDictionary>
@@ -926,6 +928,18 @@
                         <Setter Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource Self}}"/>
                     </Trigger>
                 </Style.Triggers>
+            </Style>
+            <!--#endregion-->
+            <!--#region Defement.Controls.Wpf-->
+            <Style TargetType="defement_window:ConfirmationWindow"
+                   BasedOn="{StaticResource DefaultWindowStyle}">
+                <Setter Property="FontSize" Value="{DynamicResource DisplayTableFontSize}"/>
+            </Style>
+            <Style TargetType="defement_control:ConfirmationControl">
+                <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+                <Setter Property="YesButton" Value="Да"/>
+                <Setter Property="NoButton" Value="Нет"/>
+                <Setter Property="CancelButton" Value="Отменить"/>
             </Style>
             <!--#endregion-->
         </ResourceDictionary>
