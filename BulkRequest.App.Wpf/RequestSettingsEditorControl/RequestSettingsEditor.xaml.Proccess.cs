@@ -53,7 +53,7 @@ namespace BulkRequest.App.Wpf
 
         [Browsable(false)]
         [Category("Config")]
-        public ResultUnit<DataBankQueryInfo>? QueryUnit { get; set; }
+        public ResultUnit<SchemaQueryInfo>? QueryUnit { get; set; }
 
         [Browsable(false)]
         [Category("Config")]
@@ -230,12 +230,12 @@ namespace BulkRequest.App.Wpf
                 if (QueryUnit is null)
                     return;
 
-                IEnumerable<DataBankQueryInfo> queries = QueryBuilder.GetUnionAllQueriesInfo(
+                IEnumerable<SchemaQueryInfo> queries = QueryBuilder.GetUnionAllQueriesInfo(
                     QueryTextToExecute,
                     Parameters!,
                     QueryUnit);
 
-                foreach (DataBankQueryInfo query in queries)
+                foreach (SchemaQueryInfo query in queries)
                 {
                     QueryUnit.Result = query;
                 }
