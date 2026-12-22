@@ -1,6 +1,6 @@
 using System.Windows.Controls;
 
-namespace BulkRequest.WpfApp
+namespace BulkRequest.App.Wpf
 {
     public partial class ShortcutDictionaryBox : UserControl
     {
