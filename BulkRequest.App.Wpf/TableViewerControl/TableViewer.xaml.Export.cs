@@ -1,4 +1,4 @@
-using BulkRequest.App.Wpf.TableViewerControl;
+using BulkRequest.App.Wpf.TableView;
 using System.ComponentModel;
 using System.Data;
 using System.IO;
