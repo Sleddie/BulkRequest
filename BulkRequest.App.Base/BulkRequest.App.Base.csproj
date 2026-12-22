@@ -9,4 +9,8 @@
     <Copyright>Copyright (c) 2026 Sleddie</Copyright>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Defement.FilesAndDirectories" Version="1.0.0" />
+  </ItemGroup>
+
 </Project>
