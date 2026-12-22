@@ -29,26 +29,25 @@ namespace BulkRequest.App.Wpf
                     if (modeToUse is ConnectionMode.Schema
                         && _schemasCheckListBox.IsCheckedAll is true)
                     {
-                        modeToUse = ConnectionMode.Single;
+                        modeToUse = ConnectionMode.Database;
                     }
 
-                    if (modeToUse is ConnectionMode.Single //or ConnectionMode.SingleMany
+                    if (modeToUse is ConnectionMode.Database
                         && _databasesCheckListBox.IsCheckedAll is true)
                     {
                         modeToUse = ConnectionMode.Server;
                     }
 
-                    if (modeToUse is ConnectionMode.Server //or ConnectionMode.ServerMany
+                    if (modeToUse is ConnectionMode.Server
                         && _serversCheckListBox.IsCheckedAll is true)
                     {
-                        modeToUse = ConnectionMode.Group;
+                        modeToUse = ConnectionMode.Bulk;
                     }
 
                     switch (modeToUse)
                     {
                         case ConnectionMode.Schema:
-                        case ConnectionMode.Single:
-                        //case ConnectionMode.SingleMany:
+                        case ConnectionMode.Database:
                             if (databases is null
                                 || databases.Length == 0)
                             {
@@ -64,7 +63,6 @@ namespace BulkRequest.App.Wpf
                                 Schemas = schemas ?? []
                             };
                         case ConnectionMode.Server:
-                        //case ConnectionMode.ServerMany:
                             if (servers is null
                                 || servers.Length == 0)
                             {
@@ -77,7 +75,7 @@ namespace BulkRequest.App.Wpf
                                 Group = group,
                                 Servers = servers
                             };
-                        case ConnectionMode.Group:
+                        case ConnectionMode.Bulk:
                             return new ConnectionParams()
                             {
                                 Mode = modeToUse,
@@ -239,11 +237,10 @@ namespace BulkRequest.App.Wpf
 
             bool isGroupSelected = !string.IsNullOrWhiteSpace(SelectedGroup);
             bool toSelectServer = ConnectionMode is ConnectionMode.Server
-                //or ConnectionMode.ServerMany
                 && isGroupSelected;
             _serversGroupBox.IsEnabled =
                 ConnectionMode is not ConnectionMode.None
-                and not ConnectionMode.Group
+                and not ConnectionMode.Bulk
                 && isGroupSelected;
 
             if (_serversCheckListBox is null)
@@ -277,8 +274,7 @@ namespace BulkRequest.App.Wpf
             bool isGroupSelected = !string.IsNullOrWhiteSpace(SelectedGroup);
             _databasesGroupBox.IsEnabled =
                 ConnectionMode is ConnectionMode.Schema
-                or ConnectionMode.Single
-                //or ConnectionMode.SingleMany
+                or ConnectionMode.Database
                 && isGroupSelected;
 
             if (_databasesCheckListBox is null)
@@ -302,8 +298,7 @@ namespace BulkRequest.App.Wpf
 
             _databasesCheckListBox.UseCheckBoxes =
                 ConnectionMode is ConnectionMode.Schema
-                or ConnectionMode.Single;
-                //or ConnectionMode.SingleMany
+                or ConnectionMode.Database;
 
             IsHandlersEnabled = true;
         }
