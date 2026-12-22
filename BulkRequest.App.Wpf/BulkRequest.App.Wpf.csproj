@@ -22,10 +22,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Defement.FilesAndDirectories" Version="1.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="Design\cargo-ship2-128.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
