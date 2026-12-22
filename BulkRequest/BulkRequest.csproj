@@ -13,4 +13,13 @@
 	  <PackageReference Include="EcoSQL.Connect.Item.NET10" Version="2.0.0"/>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="database.config.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="schema.config.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
