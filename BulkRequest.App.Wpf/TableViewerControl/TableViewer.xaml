@@ -1,0 +1,33 @@
+<UserControl x:Class="BulkRequest.App.Wpf.TableViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BulkRequest.App.Wpf"
+             mc:Ignorable="d"
+             MinHeight="120" MinWidth="150"
+             Style="{DynamicResource UserControlStyle}">
+    <DockPanel>
+        <StatusBar DockPanel.Dock="Bottom" FlowDirection="RightToLeft">
+            <Button BorderThickness="0" Click="OutputExportButton_Click">
+                <Label Content="_Экспорт"/>
+            </Button>
+            <Label x:Name="_outputStatusTextBlock"/>
+            <StatusBarItem Background="Transparent" BorderBrush="Transparent"/>
+        </StatusBar>
+        <GroupBox x:Name="_outputGroupBox">
+            <GroupBox.Header>
+                <Label x:Name="_outputHeaderLabel" Target="{Binding ElementName=_outputListView}" Content="_Вывод"/>
+            </GroupBox.Header>
+            <Grid>
+                <ListView x:Name="_outputListView" Visibility="Collapsed">
+                    <ListView.View>
+                        <GridView x:Name="_outputListViewGrid"/>
+                    </ListView.View>
+                </ListView>
+                <DataGrid x:Name="_outputDataGrid" AutoGenerateColumns="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionUnit="Cell" ClipboardCopyMode="ExcludeHeader" IsReadOnly="True" HeadersVisibility="Column"
+                          PreviewKeyDown="OutputDataGrid_PreviewKeyDown"/>
+            </Grid>
+        </GroupBox>
+    </DockPanel>
+</UserControl>
