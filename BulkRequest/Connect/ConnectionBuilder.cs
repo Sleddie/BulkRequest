@@ -1,6 +1,6 @@
 ﻿using BulkRequest.Command;
-using EcoSQL.Connect.Config;
-using EcoSQL.Request;
+using CodaQue.Connect.Config;
+using CodaQue.Request;
 
 namespace BulkRequest.Connect
 {
@@ -141,11 +141,11 @@ namespace BulkRequest.Connect
                 }
 
                 connectionStrings.Add(new SchemasConnectionInfo(
+                    connectionString,
                     targetDb,
                     schemasNames.Length > 0
                     ? QueryBuilder.Schemas(targetDb, schemasNames)
-                    : null)
-                { ConnectionString = connectionString });
+                    : null));
             }
 
             return connectionStrings.Count > 0;
