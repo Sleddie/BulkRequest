@@ -1,5 +1,5 @@
 ﻿using BulkRequest.Config;
-using EcoSQL.Connect.Config;
+using CodaQue.Connect.Config;
 using System.Text.Json;
 
 namespace BulkRequest.Command
