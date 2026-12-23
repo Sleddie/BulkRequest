@@ -66,7 +66,7 @@ namespace BulkRequest.Connect
             foreach (ServerInfo server in servers)
             {
                 if (!serversGroup.Servers.TryGetValue(
-                    server.ToString(),
+                    server.HostPort,
                     out ServerDatabasesInfo? serverDatabases)
                     || serverDatabases is null)
                 {
@@ -218,7 +218,7 @@ namespace BulkRequest.Connect
             foreach (ServerInfo server in servers)
             {
                 if (!groupConfig.Servers.TryGetValue(
-                    server.ToString(),
+                    server.HostPort,
                     out ServerDatabasesInfo? targetServer)
                     || targetServer == null)
                 {
