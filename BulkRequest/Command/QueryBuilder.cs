@@ -1,7 +1,7 @@
 ﻿using BulkRequest.Config;
 using BulkRequest.Connect;
-using EcoSQL.Connect.Config;
-using EcoSQL.Request;
+using CodaQue.Connect.Config;
+using CodaQue.Request;
 using System.Text;
 
 namespace BulkRequest.Command
@@ -204,10 +204,9 @@ namespace BulkRequest.Command
 
             messageUnit?.Message =
                 $"БД {dbName}: сгенерирован 1 UNION ALL запрос.{Environment.NewLine}";
-            return new()
+            return new(preparedUnionAllQueryBuilder.ToString())
             {
-                Schema = dbSchemasInfo.Kernel,
-                Text = preparedUnionAllQueryBuilder.ToString()
+                Schema = dbSchemasInfo.Kernel
             };
         }
 
@@ -290,10 +289,9 @@ namespace BulkRequest.Command
             }
 
             errorMessage = "";
-            return new()
+            return new(preparedQueryBuilder.ToString())
             {
-                Schema = schemaInfo,
-                Text = preparedQueryBuilder.ToString()
+                Schema = schemaInfo
             };
         }
 
