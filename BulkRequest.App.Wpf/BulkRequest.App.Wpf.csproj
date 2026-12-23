@@ -1,15 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
-    <Version>5.0.0-preview.1</Version>
-    <ApplicationIcon>Design\cargo-ship2-256.ico</ApplicationIcon>
+    <Version>5.0.0-preview.2</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie; Developer: Sleddie; App icon made by Payungkead from Flaticon.com;</Copyright>
+    <ApplicationIcon>Design\cargo-ship2-256.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
