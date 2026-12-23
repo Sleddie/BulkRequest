@@ -1,5 +1,5 @@
-﻿using EcoSQL.Connect.Config;
-using EcoSQL.Request;
+﻿using CodaQue.Connect.Config;
+using CodaQue.Request;
 using System.ComponentModel.DataAnnotations;
 
 namespace BulkRequest.Connect
