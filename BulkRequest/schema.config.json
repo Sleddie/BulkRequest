@@ -2,7 +2,7 @@
   "kaz": {
     "Name": "kaz",
     "Kernel": { "Name": "capital" },
-    "Schemas": {
+    "StructuredSchemas": {
       "avia": { "Name": "avia" },
       "kir": { "Name": "kir" },
       "mos": { "Name": "mos" },
@@ -15,7 +15,7 @@
   "bug": {
     "Name": "bug",
     "Kernel": { "Name": "cbug" },
-    "Schemas": {
+    "StructuredSchemas": {
       "l1": { "Name": "l1" },
       "l2": { "Name": "l2" },
       "l3": { "Name": "l3" },
@@ -25,21 +25,21 @@
   "agr": {
     "Name": "agr",
     "Kernel": { "Name": "cagr" },
-    "Schemas": {
+    "StructuredSchemas": {
       "lagr": { "Name": "lagr" }
     }
   },
   "akt": {
     "Name": "akt",
     "Kernel": { "Name": "cakt" },
-    "Schemas": {
+    "StructuredSchemas": {
       "lakt": { "Name": "lakt" }
     }
   },
   "zel": {
     "Name": "zel",
     "Kernel": { "Name": "czel" },
-    "Schemas": {
+    "StructuredSchemas": {
       "la": { "Name": "la" },
       "lb": { "Name": "lb" },
       "lc": { "Name": "lc" },
@@ -50,28 +50,28 @@
   "alm": {
     "Name": "alm",
     "Kernel": { "Name": "calm" },
-    "Schemas": {
+    "StructuredSchemas": {
       "lalm": { "Name": "lalm" }
     }
   },
   "moc": {
     "Name": "moc",
     "Kernel": { "Name": "cmoc" },
-    "Schemas": {
+    "StructuredSchemas": {
       "lmoc": { "Name": "lmoc" }
     }
   },
   "sok": {
     "Name": "sok",
     "Kernel": { "Name": "csok" },
-    "Schemas": {
+    "StructuredSchemas": {
       "lsok": { "Name": "lsok" }
     }
   },
   "kuz": {
     "Name": "kuz",
     "Kernel": { "Name": "ckuz" },
-    "Schemas": {
+    "StructuredSchemas": {
       "lkuz": { "Name": "lkuz" }
     }
   }
