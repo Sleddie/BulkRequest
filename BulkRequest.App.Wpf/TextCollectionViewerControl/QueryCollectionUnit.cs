@@ -1,6 +1,6 @@
 using BulkRequest.Command;
-using EcoSQL.Connect.Config;
-using EcoSQL.Request;
+using CodaQue.Connect.Config;
+using CodaQue.Request;
 
 namespace BulkRequest.App.Wpf.TextCollectionView
 {

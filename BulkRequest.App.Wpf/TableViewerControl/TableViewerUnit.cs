@@ -1,4 +1,4 @@
-using EcoSQL.Request;
+using CodaQue.Request;
 
 namespace BulkRequest.App.Wpf.TableView
 {

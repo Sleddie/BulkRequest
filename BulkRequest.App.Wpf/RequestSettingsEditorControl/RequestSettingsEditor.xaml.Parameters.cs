@@ -1,6 +1,6 @@
 using BulkRequest.Command;
 using BulkRequest.Connect;
-using EcoSQL.Connect.Config;
+using CodaQue.Connect.Config;
 using System.ComponentModel;
 
 namespace BulkRequest.App.Wpf

@@ -11,7 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BulkRequest\BulkRequest.csproj" />
-	<PackageReference Include="EcoSQL.Dbms.PostgreSql" Version="0.1.0" />
+	  <PackageReference Include="CodaQue.Dbms.PostgreSql" Version="1.0.2" />
     <PackageReference Include="Defement.FilesAndDirectories" Version="1.0.1" />
   </ItemGroup>
 

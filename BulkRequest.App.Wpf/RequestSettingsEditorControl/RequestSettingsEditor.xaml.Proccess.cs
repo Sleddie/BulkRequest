@@ -1,8 +1,8 @@
 using BulkRequest.Command;
 using BulkRequest.Connect;
-using EcoSQL.Dbms;
-using EcoSQL.Dbms.PostgreSql;
-using EcoSQL.Request;
+using CodaQue.Dbms;
+using CodaQue.Dbms.PostgreSql;
+using CodaQue.Request;
 using System.ComponentModel;
 using System.Data;
 using System.Data.Common;
