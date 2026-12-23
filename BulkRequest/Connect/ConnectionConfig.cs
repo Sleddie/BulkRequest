@@ -1,6 +1,6 @@
 using BulkRequest.Config;
-using EcoSQL.Connect.Config;
-using EcoSQL.Request;
+using CodaQue.Connect.Config;
+using CodaQue.Request;
 using System.Text.Json;
 
 namespace BulkRequest.Connect
@@ -73,7 +73,7 @@ namespace BulkRequest.Connect
                     continue;
                 }
 
-                databases.AddRange(serverDatabases.Databases.Keys);
+                databases.AddRange(serverDatabases.DatabasesWithSchemas.Keys);
             }
 
             return databases;
@@ -177,7 +177,7 @@ namespace BulkRequest.Connect
             {
                 if (!groupConfig.Databases.TryGetValue(
                     dbName,
-                    out DatabaseInfo? foundDb))
+                    out DatabaseSchemasInfo? foundDb))
                 {
                     continue;
                 }
@@ -226,7 +226,7 @@ namespace BulkRequest.Connect
                     continue;
                 }
 
-                databases.AddRange(targetServer.Databases.Values);
+                databases.AddRange(targetServer.DatabasesWithSchemas.Values);
             }
 
             databasesInfo = databases;
@@ -249,7 +249,9 @@ namespace BulkRequest.Connect
                 return false;
             }
 
-            databasesInfo = groupConfig.Databases.Values;
+            databasesInfo = groupConfig.Databases.Values
+                .Cast<DatabaseInfo>()
+                .ToList();
             return databasesInfo.Count > 0;
         }
 
