@@ -1,23 +1,44 @@
-using EcoSQL.Connect.Config;
+using CodaQue.Connect.Config;
+using System.Text.Json.Serialization;
 
 namespace BulkRequest.Config
 {
-    public class StructuredSchemaInfo() : SchemaInfo
+    public class StructuredSchemaInfo : SchemaInfo
     {
-        public StructuredSchemaInfo(SchemaInfo source) : this()
-        {
-            Name = source.Name;
-            Database = source.Database;
+        private DatabaseSchemasInfo? _databaseWithSchemas;
 
-            if (Database is DatabaseSchemasInfo databaseSchemasInfo)
+        [JsonConstructor]
+        public StructuredSchemaInfo(string name, DatabaseInfo? database = null)
+            : base(name, database)
+        {
+            RefreshDatabaseWithSchemas();
+        }
+
+        public StructuredSchemaInfo(SchemaInfo source)
+            : this(source.Name, source.Database)
+        {
+            if (!(DatabaseWithSchemas is null))
             {
-                Kernel = databaseSchemasInfo.Kernel;
+                Kernel = DatabaseWithSchemas.Kernel;
             }
         }
 
+        internal DatabaseSchemasInfo? DatabaseWithSchemas => _databaseWithSchemas;
+
         public StructuredSchemaInfo? Kernel { get; protected internal set; }
 
-        protected internal void SetDatabase(DatabaseInfo? database) =>
-            Database = database;
+        public void RefreshDatabaseWithSchemas()
+        {
+            if (!(_database is null))
+            {
+                _databaseWithSchemas = _database is DatabaseSchemasInfo db ? db : new(_database);
+            }
+        }
+
+        internal void SetDatabase(DatabaseSchemasInfo? database)
+        {
+            _database = database;
+            _databaseWithSchemas = database;
+        }
     }
 }
