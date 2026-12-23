@@ -126,9 +126,9 @@ namespace BulkRequest.Command
             return queries;
         }
 
-        public static SchemaQueryInfo? GetUnionAllQueryInfo(
+        internal static SchemaQueryInfo? GetUnionAllQueryInfo(
             string rawQuery,
-            string dbName,
+            DatabaseSchemasInfo dbSchemasInfo,
             IEnumerable<string>? schemasName = null,
             IMessageUnit? messageUnit = null)
         {
@@ -138,16 +138,6 @@ namespace BulkRequest.Command
                 SchemaMark,
                 KernelMark,
                 out string errorMessage))
-            {
-                messageUnit?.Message = errorMessage;
-                return null;
-            }
-
-            if (!GetDatabaseConfig(
-                dbName,
-                out DatabaseSchemasInfo? dbSchemasInfo,
-                out errorMessage) ||
-                dbSchemasInfo == null)
             {
                 messageUnit?.Message = errorMessage;
                 return null;
@@ -203,25 +193,30 @@ namespace BulkRequest.Command
             }
 
             messageUnit?.Message =
-                $"БД {dbName}: сгенерирован 1 UNION ALL запрос.{Environment.NewLine}";
+                $"БД {dbSchemasInfo.Name}: сгенерирован 1 UNION ALL запрос.{Environment.NewLine}";
             return new(preparedUnionAllQueryBuilder.ToString())
             {
                 Schema = dbSchemasInfo.Kernel
             };
         }
 
-        public static IEnumerable<SchemaQueryInfo> GetUnionAllQueryInfoCollection(
+        internal static SchemaQueryInfo? GetUnionAllQueryInfo(
             string rawQuery,
             string dbName,
             IEnumerable<string>? schemasName = null,
             IMessageUnit? messageUnit = null)
         {
-            SchemaQueryInfo? unionAllQuery = GetUnionAllQueryInfo(
-                rawQuery,
+            if (!GetDatabaseConfig(
                 dbName,
-                schemasName: schemasName,
-                messageUnit: messageUnit);
-            return unionAllQuery is null ? [] : [unionAllQuery];
+                out DatabaseSchemasInfo? dbSchemasInfo,
+                out string errorMessage) ||
+                dbSchemasInfo == null)
+            {
+                messageUnit?.Message = errorMessage;
+                return null;
+            }
+
+            return GetUnionAllQueryInfo(rawQuery, dbSchemasInfo, schemasName, messageUnit);
         }
 
         #region private
