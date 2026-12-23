@@ -1,18 +1,27 @@
-using EcoSQL.Connect;
-using EcoSQL.Connect.Config;
+using BulkRequest.Config;
+using CodaQue.Connect;
+using CodaQue.Connect.Config;
 
 namespace BulkRequest.Connect
 {
     public class SchemasConnectionInfo : ConnectionInfo
     {
         public SchemasConnectionInfo(
+            string connectionString,
             DatabaseInfo database,
-            IEnumerable<SchemaInfo>? schemas = null)
+            IEnumerable<StructuredSchemaInfo>? schemas = null)
+            : base(connectionString)
         {
             Database = database;
             Schemas = schemas;
         }
 
-        public IEnumerable<SchemaInfo>? Schemas { get; init; }
+        public SchemasConnectionInfo(ConnectionInfo source)
+            : this(source.ConnectionString, source.Database)
+        {
+            User = source.User;
+        }
+
+        public IEnumerable<StructuredSchemaInfo>? Schemas { get; init; }
     }
 }
