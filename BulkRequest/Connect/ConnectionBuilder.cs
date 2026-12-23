@@ -291,8 +291,8 @@ namespace BulkRequest.Connect
                 if (!string.IsNullOrWhiteSpace(connectionString))
                 {
                     connectionStrings.Add(new SchemasConnectionInfo(
-                        db)
-                    { ConnectionString = connectionString });
+                        connectionString,
+                        db));
                 }
             }
 
