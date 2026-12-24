@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.FloatingTab
 {
     public partial class AdvancedTabControl : TabControl
     {
