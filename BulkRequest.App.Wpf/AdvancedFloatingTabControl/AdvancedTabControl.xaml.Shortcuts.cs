@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.FloatingTab
 {
     public partial class AdvancedTabControl : IShortcutsOwner
     {
