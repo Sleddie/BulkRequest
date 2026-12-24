@@ -2,8 +2,9 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:BulkRequest.App.Wpf"
-             xmlns:defement_control="clr-namespace:Defement.Controls.Wpf.DialogControl;assembly=Defement.Controls.Wpf"
-             xmlns:defement_window="clr-namespace:Defement.Controls.Wpf.DialogWindow;assembly=Defement.Controls.Wpf"
+             xmlns:defementAdvControl="clr-namespace:Defement.Controls.Wpf.AdvancedControl;assembly=Defement.Controls.Wpf"
+             xmlns:defementDialogControl="clr-namespace:Defement.Controls.Wpf.DialogControl;assembly=Defement.Controls.Wpf"
+             xmlns:defementDialogWindow="clr-namespace:Defement.Controls.Wpf.DialogWindow;assembly=Defement.Controls.Wpf"
              ShutdownMode="OnMainWindowClose" Startup="Application_Startup" Exit="Application_Exit">
     <Application.Resources>
         <ResourceDictionary>
@@ -931,15 +932,23 @@
             </Style>
             <!--#endregion-->
             <!--#region Defement.Controls.Wpf-->
-            <Style TargetType="defement_window:ConfirmationWindow"
-                   BasedOn="{StaticResource DefaultWindowStyle}">
-                <Setter Property="FontSize" Value="{DynamicResource DisplayTableFontSize}"/>
+            <Style TargetType="defementAdvControl:AdvancedTabItem"
+                   BasedOn="{StaticResource {x:Type TabItem}}"/>
+            <Style TargetType="defementAdvControl:AdvancedTabItemWindow"
+                   BasedOn="{StaticResource DefaultWindowStyle}"/>
+            <Style TargetType="defementAdvControl:AdvancedTabControl"
+                   BasedOn="{StaticResource {x:Type TabControl}}">
+                <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
             </Style>
-            <Style TargetType="defement_control:ConfirmationControl">
+            <Style TargetType="defementDialogControl:ConfirmationControl">
                 <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
                 <Setter Property="YesButton" Value="Да"/>
                 <Setter Property="NoButton" Value="Нет"/>
                 <Setter Property="CancelButton" Value="Отменить"/>
+            </Style>
+            <Style TargetType="defementDialogWindow:ConfirmationWindow"
+                   BasedOn="{StaticResource DefaultWindowStyle}">
+                <Setter Property="FontSize" Value="{DynamicResource DisplayTableFontSize}"/>
             </Style>
             <!--#endregion-->
         </ResourceDictionary>
