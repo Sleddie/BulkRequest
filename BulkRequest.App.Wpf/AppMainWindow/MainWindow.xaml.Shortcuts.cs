@@ -15,7 +15,7 @@ namespace BulkRequest.App.Wpf
                 .. _requestSettingsEditor.GetShortcuts(),
                 .. _queryTextEditor.GetShortcuts(),
                 .. _tableViewer.GetShortcuts(),
-                .. _mainTabControl.GetShortcuts(),
+                //.. _mainTabControl.GetShortcuts(),
                 .. _shortcuts ??= CreateShortcuts()
             ];
 
