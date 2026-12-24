@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.FloatingTab
 {
     public class AdvancedTabItem : TabItem
     {
@@ -12,7 +12,6 @@ namespace BulkRequest.App.Wpf
         {
             IsHandlersEnabled = false;
             SetDefaultHandlers();
-            //SetContextMenu();
             ResetFlags();
             ParentControl = Parent as AdvancedTabControl;
             IsHandlersEnabled = true;
@@ -53,18 +52,6 @@ namespace BulkRequest.App.Wpf
             MouseEnter += TabItem_MouseEnter;
             PreviewMouseDown += TabItemOpenWindow_PreviewMouseDown;
             MouseUp += TabItem_MouseUp;
-        }
-
-        private void SetContextMenu()
-        {
-            MenuItem openWindowMenuItem = new()
-            {
-                Header = "Открыть в окне"
-            };
-            openWindowMenuItem.Click += TabItemOpenWindowItem_Click;
-
-            ContextMenu = new();
-            ContextMenu.Items.Add(openWindowMenuItem);
         }
 
         private void ResetFlags()
@@ -130,20 +117,6 @@ namespace BulkRequest.App.Wpf
                     OpenWindow();
                     break;
             }
-        }
-
-        private void TabItemOpenWindowItem_Click(object sender, RoutedEventArgs e)
-        {
-            if (!IsHandlersEnabled)
-                return;
-
-            if (sender is not MenuItem openWindowItem
-                || openWindowItem.Parent is not ContextMenu tabItemContextMenu
-                || tabItemContextMenu.PlacementTarget != this)
-                return;
-
-            SetToOpenWindow();
-            OpenWindow();
         }
 
         private void TabItemOpenWindow_PreviewMouseDown(object sender, MouseButtonEventArgs e)
