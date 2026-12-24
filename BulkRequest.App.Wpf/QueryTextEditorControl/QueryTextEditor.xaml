@@ -39,7 +39,7 @@
         </Menu>
         <GroupBox DockPanel.Dock="Bottom">
             <GroupBox.Header>
-                <Label x:Name="_querySettingsLabel" Content="Настройка разметки"/>
+                <Label x:Name="_querySettingsLabel" Content="Разметка"/>
             </GroupBox.Header>
             <WrapPanel Orientation="Horizontal">
                 <WrapPanel Orientation="Horizontal" Margin="0,0,12,0" VerticalAlignment="Center">
@@ -48,17 +48,17 @@
                         <TextBlock x:Name="_databaseMarkTextBox" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label VerticalAlignment="Center" Target="{Binding ElementName=_centralBankMarkTextBox}" Content="Центр. банк:"/>
-                        <TextBlock x:Name="_centralBankMarkTextBox" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <Label VerticalAlignment="Center" Target="{Binding ElementName=_kernelMarkTextBox}" Content="Центр. схема:"/>
+                        <TextBlock x:Name="_kernelMarkTextBox" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label VerticalAlignment="Center" Target="{Binding ElementName=_localBankMarkTextBox}" Content="Локал. банк:"/>
-                        <TextBlock x:Name="_localBankMarkTextBox" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <Label VerticalAlignment="Center" Target="{Binding ElementName=_schemaMarkTextBox}" Content="Локал. схема:"/>
+                        <TextBlock x:Name="_schemaMarkTextBox" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     </StackPanel>
                 </WrapPanel>
                 <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <Label VerticalAlignment="Center" Target="{Binding ElementName=_currentDatePicker}" Content="Расчёт. период:"/>
+                        <Label VerticalAlignment="Center" Target="{Binding ElementName=_currentDatePicker}" Content="Месяц:"/>
                         <DatePicker x:Name="_currentDatePicker" Margin="0,0,12,0" >
                             <DatePicker.Resources>
                                 <Style TargetType="DatePickerTextBox" BasedOn="{StaticResource {x:Type DatePickerTextBox}}">

@@ -126,8 +126,8 @@ namespace BulkRequest.App.Wpf
         private void CheckDefaultMarks()
         {
             _databaseMarkTextBox.Text = DatabaseMark;
-            _localBankMarkTextBox.Text = SchemaMark;
-            _centralBankMarkTextBox.Text = KernelMark;
+            _schemaMarkTextBox.Text = SchemaMark;
+            _kernelMarkTextBox.Text = KernelMark;
             _currentDatePicker.SelectedDate = DateTime.Today;
             _monthMarkTextBox.Text = MonthMark;
             _yearMarkTextBox.Text = YearMark;
