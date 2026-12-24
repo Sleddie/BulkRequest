@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BulkRequest.App.Wpf"
+        xmlns:defementAdvControl="clr-namespace:Defement.Controls.Wpf.AdvancedControl;assembly=Defement.Controls.Wpf"
         mc:Ignorable="d"
         Title="Bulk Request" Height="800" Width="1200" WindowState="Maximized" Icon="/Design/cargo-ship2-32.png"
         Style="{DynamicResource DefaultWindowStyle}"
@@ -18,20 +19,20 @@
             <local:RequestSettingsEditor x:Name="_requestSettingsEditor" RequestTimeout="1800"/>
         </DockPanel>
         <DockPanel Grid.Column="1">
-            <local:AdvancedTabControl x:Name="_mainTabControl">
-                <local:AdvancedTabItem HeaderText="Редактирование запроса">
+            <defementAdvControl:AdvancedTabControl x:Name="_mainTabControl">
+                <defementAdvControl:AdvancedTabItem HeaderText="Редактирование запроса">
                     <local:QueryTextEditor x:Name="_queryTextEditor"/>
-                </local:AdvancedTabItem>
-                <local:AdvancedTabItem HeaderText="Подготовленные запросы">
+                </defementAdvControl:AdvancedTabItem>
+                <defementAdvControl:AdvancedTabItem HeaderText="Подготовленные запросы">
                     <local:TextCollectionViewer x:Name="_generatedQueriesCollectionViewer"/>
-                </local:AdvancedTabItem>
-                <local:AdvancedTabItem HeaderText="Результат">
+                </defementAdvControl:AdvancedTabItem>
+                <defementAdvControl:AdvancedTabItem HeaderText="Результат">
                     <local:TableViewer x:Name="_tableViewer"/>
-                </local:AdvancedTabItem>
-                <local:AdvancedTabItem HeaderText="Сообщения">
+                </defementAdvControl:AdvancedTabItem>
+                <defementAdvControl:AdvancedTabItem HeaderText="Сообщения">
                     <local:LogViewer x:Name="_logViewer"/>
-                </local:AdvancedTabItem>
-            </local:AdvancedTabControl>
+                </defementAdvControl:AdvancedTabItem>
+            </defementAdvControl:AdvancedTabControl>
         </DockPanel>
         <StackPanel Orientation="Horizontal" FlowDirection="RightToLeft" Grid.Column="1" Height="{DynamicResource ButtonHeight}" Margin="{DynamicResource DefaultMargin}" VerticalAlignment="Top" HorizontalAlignment="Right">
             <Border x:Name="_copyrightIconBorder" Background="{DynamicResource AccentBrush}" BorderThickness="0" Margin="2,0" Padding="{DynamicResource DefaultPadding}" CornerRadius="{DynamicResource RoundBorderCornerRadius}" FlowDirection="LeftToRight"
