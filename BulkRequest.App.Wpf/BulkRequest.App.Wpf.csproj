@@ -8,13 +8,14 @@
     <UseWPF>true</UseWPF>
     <Version>5.0.0-preview.3</Version>
     <Authors>Sleddie</Authors>
-    <Copyright>Copyright (c) 2026 Sleddie; Developer: Sleddie; App icon made by Payungkead from Flaticon.com;</Copyright>
+    <Copyright>Copyright (c) 2026 Sleddie; Developer: Sleddie; App icon made by Payungkead from Flaticon.com</Copyright>
     <ApplicationIcon>Design\cargo-ship2-256.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\BulkRequest.App.Base\BulkRequest.App.Base.csproj" />
     <PackageReference Include="Defement.Controls.Wpf" version="0.2.0" />
+    <PackageReference Include="Defement.Shortcuts" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,4 +39,5 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  
 </Project>

@@ -1,4 +1,4 @@
-using System.Windows.Input;
+using Defement.Shortcuts;
 
 namespace BulkRequest.App.Wpf
 {
@@ -19,12 +19,10 @@ namespace BulkRequest.App.Wpf
 
         private ShortcutInfo GetExportShortcut()
         {
-            ShortcutInfo exportShortcut = new()
-            {
-                Name = "Export",
-                Description = "Экспорт результатов запроса",
-                Hotkey = new(Key.E, ModifierKeys.Control)
-            };
+            ShortcutInfo exportShortcut = new(
+                "Export",
+                "Экспорт результатов запроса",
+                new(InputKey.E, InputModifierKey.Control));
             exportShortcut.Invoked += ExportShortcut_Invoked;
             return exportShortcut;
         }

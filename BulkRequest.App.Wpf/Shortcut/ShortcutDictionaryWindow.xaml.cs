@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.KeyboardShortcut
 {
     public partial class ShortcutDictionaryWindow : Window
     {

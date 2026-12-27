@@ -1,3 +1,4 @@
+using Defement.Shortcuts;
 using System.Windows.Input;
 
 namespace BulkRequest.App.Wpf
@@ -24,10 +25,10 @@ namespace BulkRequest.App.Wpf
 
         public bool CheckShortcut(Key key, ModifierKeys modifiers)
         {
-            if (!ShortcutInfo.TryCreateHotkey(
-                key,
-                modifiers,
-                out KeyGesture? hotkey)
+            if (!InputKeyShortcut.TryCreate(
+                key.ToInputKey(),
+                modifiers.ToInputModifierKey(),
+                out InputKeyShortcut? hotkey)
                 || hotkey is null)
                 return false;
 
@@ -67,48 +68,40 @@ namespace BulkRequest.App.Wpf
 
         private ShortcutInfo GetHelpShortcut()
         {
-            ShortcutInfo helpShortcut = new()
-            {
-                Name = "Help",
-                Description = "Справка",
-                Hotkey = new(Key.F1)
-            };
+            ShortcutInfo helpShortcut = new(
+                "Help",
+                "Справка",
+                new(InputKey.F1, InputModifierKey.None));
             helpShortcut.Invoked += HelpShortcut_Invoked;
             return helpShortcut;
         }
 
         private ShortcutInfo GetSwitchThemeShortcut()
         {
-            ShortcutInfo switchThemeShortcut = new()
-            {
-                Name = "SwitchTheme",
-                Description = "Переключение цветовой темы",
-                Hotkey = new(Key.OemTilde, ModifierKeys.Control)
-            };
+            ShortcutInfo switchThemeShortcut = new(
+                "SwitchTheme",
+                "Переключение цветовой темы",
+                new(InputKey.OemTilde, InputModifierKey.Control));
             switchThemeShortcut.Invoked += SwitchThemeShortcut_Invoked; ;
             return switchThemeShortcut;
         }
 
         private ShortcutInfo GetClose1Shortcut()
         {
-            ShortcutInfo closeShortcut = new()
-            {
-                Name = "Close",
-                Description = "Закрытие приложения",
-                Hotkey = new(Key.W, ModifierKeys.Control)
-            };
+            ShortcutInfo closeShortcut = new(
+                "Close",
+                "Закрытие приложения",
+                new(InputKey.W, InputModifierKey.Control));
             closeShortcut.Invoked += Close1Shortcut_Invoked;
             return closeShortcut;
         }
 
         private ShortcutInfo GetClose2Shortcut()
         {
-            ShortcutInfo appCloseShortcut = new()
-            {
-                Name = "Close0",
-                Description = "Закрытие приложения",
-                Hotkey = new(Key.F4, ModifierKeys.Alt)
-            };
+            ShortcutInfo appCloseShortcut = new(
+                "Close0",
+                "Закрытие приложения",
+                new(InputKey.F4, InputModifierKey.Alt));
             return appCloseShortcut;
         }
 

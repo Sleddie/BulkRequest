@@ -1,4 +1,4 @@
-using System.Windows.Input;
+using Defement.Shortcuts;
 
 namespace BulkRequest.App.Wpf.FloatingTab
 {
@@ -21,20 +21,16 @@ namespace BulkRequest.App.Wpf.FloatingTab
 
         private ShortcutDictionary GetTabSwitchShortcut()
         {
-            ShortcutInfo nextTabSwitchShortcut = new()
-            {
-                Name = "NextTabSwitch",
-                Description = "Переключение на следующую вкладку",
-                Hotkey = new(Key.Tab, ModifierKeys.Control)
-            };
+            ShortcutInfo nextTabSwitchShortcut = new(
+                "NextTabSwitch",
+                "Переключение на следующую вкладку",
+                new(InputKey.Tab, InputModifierKey.Control));
             nextTabSwitchShortcut.Invoked += (s, e) => TabSwitchShortcut_Invoked(true, s, e);
 
-            ShortcutInfo previousTabSwitchShortcut = new()
-            {
-                Name = "PreviousTabSwitch",
-                Description = "Переключение на предыдущую вкладку",
-                Hotkey = new(Key.Tab, ModifierKeys.Control | ModifierKeys.Shift)
-            };
+            ShortcutInfo previousTabSwitchShortcut = new(
+                "PreviousTabSwitch",
+                "Переключение на предыдущую вкладку",
+                new(InputKey.Tab, InputModifierKey.Control | InputModifierKey.Shift));
             previousTabSwitchShortcut.Invoked += (s, e) => TabSwitchShortcut_Invoked(false, s, e);
 
             ShortcutDictionary tabSwitchShortcuts =
@@ -52,13 +48,11 @@ namespace BulkRequest.App.Wpf.FloatingTab
             for (int keyIndex = 1; keyIndex <= 10; keyIndex++)
             {
                 int tabIndex = keyIndex - 1;
-                Key key = IndexToDigitKey(keyIndex);
-                ShortcutInfo tabSwitchbyIndexShortcut = new()
-                {
-                    Name = $"Tab{keyIndex}Switch",
-                    Description = $"Переключение на вкладку №{keyIndex}",
-                    Hotkey = new(key, ModifierKeys.Control)
-                };
+                InputKey key = IndexToDigitKey(keyIndex);
+                ShortcutInfo tabSwitchbyIndexShortcut = new(
+                    $"Tab{keyIndex}Switch",
+                    $"Переключение на вкладку №{keyIndex}",
+                    new(key, InputModifierKey.Control));
                 tabSwitchbyIndexShortcut.Invoked += (s, e) => TabSwitchShortcut_Invoked(tabIndex, s, e);
                 tabSwitchByIndexShortcuts.Add(tabSwitchbyIndexShortcut);
             }
@@ -73,13 +67,11 @@ namespace BulkRequest.App.Wpf.FloatingTab
             for (int keyIndex = 1; keyIndex <= 10; keyIndex++)
             {
                 int tabIndex = keyIndex - 1;
-                Key key = IndexToDigitKey(keyIndex);
-                ShortcutInfo tabOpenWindowByIndexShortcut = new()
-                {
-                    Name = $"Tab{keyIndex}OpenWindow",
-                    Description = $"Открытие вкладки №{keyIndex} в окне",
-                    Hotkey = new(key, ModifierKeys.Control | ModifierKeys.Alt)
-                };
+                InputKey key = IndexToDigitKey(keyIndex);
+                ShortcutInfo tabOpenWindowByIndexShortcut = new(
+                    $"Tab{keyIndex}OpenWindow",
+                    $"Открытие вкладки №{keyIndex} в окне",
+                    new(key, InputModifierKey.Control | InputModifierKey.Alt));
                 tabOpenWindowByIndexShortcut.Invoked += (s, e) => TabOpenWindowShortcut_Invoked(tabIndex, s, e);
                 tabOpenWindowByIndexShortcuts.Add(tabOpenWindowByIndexShortcut);
             }
@@ -87,17 +79,17 @@ namespace BulkRequest.App.Wpf.FloatingTab
             return tabOpenWindowByIndexShortcuts;
         }
 
-        private int DigitKeyToIndex(Key digitKey)
+        private int DigitKeyToIndex(InputKey digitKey)
         {
-            if (digitKey < Key.D0 || digitKey > Key.D9)
+            if (digitKey < InputKey.D0 || digitKey > InputKey.D9)
                 throw new NotSupportedException();
 
-            int digitMod = digitKey - Key.D0;
+            int digitMod = digitKey - InputKey.D0;
             int index = digitMod > 0 ? digitMod : digitMod + 10;
             return index;
         }
 
-        private Key IndexToDigitKey(int index)
+        private InputKey IndexToDigitKey(int index)
         {
             if (index < 0 || index > 10)
                 throw new NotSupportedException();
@@ -105,7 +97,7 @@ namespace BulkRequest.App.Wpf.FloatingTab
             if (index == 10)
                 index = 0;
 
-            Key digitKey = Key.D0 + index;
+            InputKey digitKey = InputKey.D0 + index;
             return digitKey;
         }
 

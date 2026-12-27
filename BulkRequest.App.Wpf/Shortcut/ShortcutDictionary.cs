@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.KeyboardShortcut
 {
     public class ShortcutDictionary : KeyedCollection<KeyGesture, ShortcutInfo>, IReadOnlyDictionary<KeyGesture, ShortcutInfo>
     {

@@ -1,4 +1,4 @@
-using System.Windows.Input;
+using Defement.Shortcuts;
 
 namespace BulkRequest.App.Wpf
 {
@@ -21,36 +21,30 @@ namespace BulkRequest.App.Wpf
 
         private ShortcutInfo GetGenerateQueriesShortcut()
         {
-            ShortcutInfo unionAllShortcut = new()
-            {
-                Name = "UnionAll",
-                Description = "Создание UNION ALL запросов",
-                Hotkey = new(Key.Q, ModifierKeys.Control)
-            };
+            ShortcutInfo unionAllShortcut = new(
+                "UnionAll",
+                "Создание UNION ALL запросов",
+                new(InputKey.Q, InputModifierKey.Control));
             unionAllShortcut.Invoked += GenerateQueriesShortcut_Invoked;
             return unionAllShortcut;
         }
 
         private ShortcutInfo GetLaunchShortcut()
         {
-            ShortcutInfo launchShortcut = new()
-            {
-                Name = "Launch",
-                Description = "Запуск выполнения",
-                Hotkey = new(Key.R, ModifierKeys.Control)
-            };
+            ShortcutInfo launchShortcut = new(
+                "Launch",
+                "Запуск выполнения",
+                new(InputKey.R, InputModifierKey.Control));
             launchShortcut.Invoked += LaunchShortcut_Invoked;
             return launchShortcut;
         }
 
         private ShortcutInfo GetCancelShortcut()
         {
-            ShortcutInfo cancelShortcut = new()
-            {
-                Name = "Cancel",
-                Description = "Прерывание выполнения",
-                Hotkey = new(Key.R, ModifierKeys.Control | ModifierKeys.Shift)
-            };
+            ShortcutInfo cancelShortcut = new(
+                "Cancel",
+                "Прерывание выполнения",
+                new(InputKey.R, InputModifierKey.Control | InputModifierKey.Shift));
             cancelShortcut.Invoked += CancelShortcut_Invoked;
             return cancelShortcut;
         }
