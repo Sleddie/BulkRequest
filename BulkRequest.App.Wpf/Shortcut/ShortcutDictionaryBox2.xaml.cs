@@ -1,16 +1,15 @@
-using Defement.Shortcuts;
 using System.Windows.Controls;
 
-namespace BulkRequest.App.Wpf
+namespace BulkRequest.App.Wpf.KeyboardShortcut
 {
-    public partial class ShortcutDictionaryBox : UserControl
+    public partial class ShortcutDictionaryBox2 : UserControl
     {
-        public ShortcutDictionaryBox()
+        public ShortcutDictionaryBox2()
         {
             InitializeComponent();
         }
 
-        public ShortcutDictionary? Dictionary
+        public Defement.Shortcuts.ShortcutDictionary? Dictionary
         {
             get;
             set
