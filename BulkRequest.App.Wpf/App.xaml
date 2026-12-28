@@ -933,6 +933,11 @@
             </Style>
             <!--#endregion-->
             <!--#region Defement.Controls.Wpf-->
+            <Style TargetType="defementDialogControl:ShortcutDictionaryControl"
+                   BasedOn="{StaticResource UserControlWindowStyle}"/>
+            <Style TargetType="defementDialogWindow:ShortcutDictionaryWindow"
+                   BasedOn="{StaticResource DefaultWindowStyle}">
+            </Style>
             <Style TargetType="defementAdvControl:AdvancedTabItem"
                    BasedOn="{StaticResource {x:Type TabItem}}"/>
             <Style TargetType="defementAdvControl:AdvancedTabItemWindow"
