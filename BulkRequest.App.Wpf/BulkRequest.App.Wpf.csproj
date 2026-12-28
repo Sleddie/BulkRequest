@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
-    <Version>5.0.0-preview.3</Version>
+    <Version>5.0.0-preview.4</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie; Developer: Sleddie; App icon made by Payungkead from Flaticon.com</Copyright>
     <ApplicationIcon>Design\cargo-ship2-256.ico</ApplicationIcon>
@@ -14,8 +14,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BulkRequest.App.Base\BulkRequest.App.Base.csproj" />
-    <PackageReference Include="Defement.Controls.Wpf" version="0.2.0" />
+    <!--<PackageReference Include="Defement.Controls.Wpf" version="0.2.0" />-->
+    <ProjectReference Include="..\..\Defement\Defement.Controls.Wpf\Defement.Controls.Wpf.csproj" />
     <PackageReference Include="Defement.Shortcuts" Version="1.1.0" />
+    <!--<ProjectReference Include="..\..\Defement\Defement.Shortcuts\Defement.Shortcuts.csproj" />-->
   </ItemGroup>
 
   <ItemGroup>
