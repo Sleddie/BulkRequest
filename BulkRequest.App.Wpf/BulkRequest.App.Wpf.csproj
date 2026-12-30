@@ -14,8 +14,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BulkRequest.App.Base\BulkRequest.App.Base.csproj" />
-    <!--<PackageReference Include="Defement.Controls.Wpf" version="0.2.0" />-->
-    <ProjectReference Include="..\..\Defement\Defement.Controls.Wpf\Defement.Controls.Wpf.csproj" />
+    <PackageReference Include="Defement.Controls.Wpf" version="0.3.0" />
+    <!--<ProjectReference Include="..\..\Defement\Defement.Controls.Wpf\Defement.Controls.Wpf.csproj" />-->
     <PackageReference Include="Defement.Shortcuts" Version="1.1.0" />
     <!--<ProjectReference Include="..\..\Defement\Defement.Shortcuts\Defement.Shortcuts.csproj" />-->
   </ItemGroup>
