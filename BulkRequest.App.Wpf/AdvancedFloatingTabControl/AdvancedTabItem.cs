@@ -5,6 +5,7 @@ using System.Windows.Input;
 
 namespace BulkRequest.App.Wpf.FloatingTab
 {
+    [Obsolete("Use Defement.Controls.Wpf.AdvancedControl.AdvancedTabItem instead.")]
     public class AdvancedTabItem : TabItem
     {
         public AdvancedTabItem()

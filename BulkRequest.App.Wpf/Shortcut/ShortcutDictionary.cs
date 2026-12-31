@@ -3,6 +3,7 @@ using System.Windows.Input;
 
 namespace BulkRequest.App.Wpf.KeyboardShortcut
 {
+    [Obsolete("Use Defement.Shortcuts.ShortcutDictionary instead.")]
     public class ShortcutDictionary : KeyedCollection<KeyGesture, ShortcutInfo>, IReadOnlyDictionary<KeyGesture, ShortcutInfo>
     {
         public ShortcutDictionary()
@@ -29,6 +30,7 @@ namespace BulkRequest.App.Wpf.KeyboardShortcut
         }
     }
 
+    [Obsolete("Use Defement.Shortcuts.IShortcutsOwner instead.")]
     public interface IShortcutsOwner
     {
         ShortcutDictionary GetShortcuts();

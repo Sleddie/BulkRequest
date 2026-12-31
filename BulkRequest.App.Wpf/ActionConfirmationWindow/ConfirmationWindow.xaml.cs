@@ -3,6 +3,7 @@ using System.Windows;
 
 namespace BulkRequest.App.Wpf.Confirm
 {
+    [Obsolete("Use Defement.Controls.Wpf.DialogWindow.ConfirmationWindow instead.")]
     public partial class ConfirmationWindow : Window
     {
         public ConfirmationWindow()

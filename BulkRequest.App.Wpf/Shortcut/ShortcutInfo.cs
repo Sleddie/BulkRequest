@@ -3,6 +3,7 @@ using System.Windows.Input;
 
 namespace BulkRequest.App.Wpf.KeyboardShortcut
 {
+    [Obsolete("Use Defement.Shortcuts.ShortcutInfo instead.")]
     public class ShortcutInfo : IEquatable<KeyGesture>, IComparable<KeyGesture>
     {
         public static bool IsHotkeyValid(Key key, ModifierKeys modifiers)
@@ -99,6 +100,7 @@ namespace BulkRequest.App.Wpf.KeyboardShortcut
         }
     }
 
+    [Obsolete]
     public static class ShortcutKeyExtension
     {
         extension(KeyGesture key)

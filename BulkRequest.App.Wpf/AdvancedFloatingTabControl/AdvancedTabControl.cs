@@ -5,6 +5,7 @@ using System.Windows.Controls;
 
 namespace BulkRequest.App.Wpf.FloatingTab
 {
+    [Obsolete("Use Defement.Controls.Wpf.AdvancedControl.AdvancedTabControl instead.")]
     public partial class AdvancedTabControl : TabControl
     {
         [Browsable(false)]

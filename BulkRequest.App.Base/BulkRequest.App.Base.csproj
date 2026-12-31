@@ -13,6 +13,7 @@
     <ProjectReference Include="..\BulkRequest\BulkRequest.csproj" />
     <PackageReference Include="CodaQue.Dbms.PostgreSql" Version="1.0.2" />
     <PackageReference Include="Defement.FilesAndDirectories" Version="1.0.1" />
+    <PackageReference Include="Defement.Shortcuts" Version="1.1.0" />
   </ItemGroup>
 
 </Project>
